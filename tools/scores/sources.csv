@@ -1,0 +1,65 @@
+id,title,composer,mutopia_id,typeset_by,licence_in_file,path
+inv2,Invention No. 2 in C minor,J. S. Bach,Mutopia-2008/06/15-58,Allen Garvin,CC0-1.0,ftp/BachJS/BWV773/bach-invention-02/bach-invention-02.ly
+inv3,Invention No. 3 in D major,J. S. Bach,Mutopia-2008/06/15-70,Allen Garvin,CC0-1.0,ftp/BachJS/BWV774/bach-invention-03/bach-invention-03.ly
+inv4,Invention No. 4 in D minor,J. S. Bach,Mutopia-2008/06/15-67,Allen Garvin,CC0-1.0,ftp/BachJS/BWV775/bach-invention-04/bach-invention-04.ly
+inv5,Invention No. 5 in E-flat major,J. S. Bach,Mutopia-2008/06/15-55,Allen Garvin,CC0-1.0,ftp/BachJS/BWV776/bach-invention-05/bach-invention-05.ly
+inv7,Invention No. 7 in E minor,J. S. Bach,Mutopia-2009/05/09-73,Allen Garvin,CC0-1.0,ftp/BachJS/BWV778/bach-invention-07/bach-invention-07.ly
+inv8,Invention No. 8 in F major,J. S. Bach,Mutopia-2008/06/15-61,Allen Garvin,CC0-1.0,ftp/BachJS/BWV779/bach-invention-08/bach-invention-08.ly
+inv10,Invention No. 10 in G major,J. S. Bach,Mutopia-2008/06/15-62,Allen Garvin,CC0-1.0,ftp/BachJS/BWV781/bach-invention-10/bach-invention-10.ly
+inv11,Invention No. 11 in G minor,J. S. Bach,Mutopia-2008/06/15-71,Allen Garvin,CC0-1.0,ftp/BachJS/BWV782/bach-invention-11/bach-invention-11.ly
+inv13,Invention No. 13 in A minor,J. S. Bach,Mutopia-2008/06/15-59,Allen Garvin,CC0-1.0,ftp/BachJS/BWV784/bach-invention-13/bach-invention-13.ly
+inv14,Invention No. 14 in B-flat major,J. S. Bach,Mutopia-2008/06/15-72,Allen Garvin,CC0-1.0,ftp/BachJS/BWV785/bach-invention-14/bach-invention-14.ly
+inv15,Invention No. 15 in B minor,J. S. Bach,Mutopia-2008/08/23-68,Allen Garvin,CC0-1.0,ftp/BachJS/BWV786/bach-invention-15/bach-invention-15.ly
+wtk10,Fugue in E minor,J. S. Bach,Mutopia-2006/07/02-546,Davide Castellone,CC0-1.0,ftp/BachJS/BWV855/bwv855b/bwv855b.ly
+sin1,Sinfonia No. 1 in C major,J. S. Bach,Mutopia-2008/06/15-142,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV787/bwv787/bwv787.ly
+sin2,Sinfonia No. 2 in C minor,J. S. Bach,Mutopia-2008/06/15-140,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV788/bwv788/bwv788.ly
+sin3,Sinfonia No. 3 in D major,J. S. Bach,Mutopia-2008/06/15-143,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV789/bwv789/bwv789.ly
+sin4,Sinfonia No. 4 in D minor,J. S. Bach,Mutopia-2008/06/15-172,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV790/bwv790/bwv790.ly
+sin5,Sinfonia No. 5 in E-flat major,J. S. Bach,Mutopia-2008/06/15-204,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV791/bwv791/bwv791.ly
+sin6,Sinfonia No. 6 in E major,J. S. Bach,Mutopia-2008/06/15-173,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV792/bwv792/bwv792.ly
+sin7,Sinfonia No. 7 in E minor,J. S. Bach,Mutopia-2008/06/15-175,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV793/bwv793/bwv793.ly
+sin8,Sinfonia No. 8 in F major,J. S. Bach,Mutopia-2008/06/15-176,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV794/bwv794/bwv794.ly
+sin9,Sinfonia No. 9 in F minor,J. S. Bach,Mutopia-2011/06/14-199,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV795/bwv795/bwv795.ly
+sin10,Sinfonia No. 10 in G major,J. S. Bach,Mutopia-2008/06/15-205,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV796/bwv796/bwv796.ly
+sin11,Sinfonia No. 11 in G minor,J. S. Bach,Mutopia-2008/06/15-200,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV797/bwv797/bwv797.ly
+sin12,Sinfonia No. 12 in A major,J. S. Bach,Mutopia-2008/06/15-144,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV798/bwv798/bwv798.ly
+sin13,Sinfonia No. 13 in A minor,J. S. Bach,Mutopia-2008/06/15-206,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV799/bwv799/bwv799.ly
+sin14,Sinfonia No. 14 in B-flat major,J. S. Bach,Mutopia-2008/06/15-213,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV800/bwv800/bwv800.ly
+sin15,Sinfonia No. 15 in B minor,J. S. Bach,Mutopia-2008/06/15-145,Olivier Vermersch,CC0-1.0,ftp/BachJS/BWV801/bwv801/bwv801.ly
+trio5,Trio Sonata No. 5 in C major,J. S. Bach,Mutopia-2016/05/15-703,Urs Metzger,CC0-1.0,ftp/BachJS/BWV529/bwv529/bwv529.ly
+kdf2,Contrapunctus II,J. S. Bach,Mutopia-2006/04/02-719,Arnaud Gossart,CC0-1.0,ftp/BachJS/BWV1080/contrapunctusII/contrapunctusII.ly
+kdf3,Contrapunctus III,J. S. Bach,Mutopia-2006/04/07-720,Arnaud Gossart,CC0-1.0,ftp/BachJS/BWV1080/contrapunctusIII/contrapunctusIII.ly
+kdf4,Contrapunctus IV,J. S. Bach,Mutopia-2006/04/07-721,Arnaud Gossart,CC0-1.0,ftp/BachJS/BWV1080/contrapunctusIV/contrapunctusIV.ly
+kdf9,Contrapunctus IX,J. S. Bach,Mutopia-2006/04/18-740,Arnaud Gossart,CC0-1.0,ftp/BachJS/BWV1080/contrapunctusIX/contrapunctusIX.ly
+kdf10,Contrapunctus X,J. S. Bach,Mutopia-2006/04/23-744,Arnaud Gossart,CC0-1.0,ftp/BachJS/BWV1080/contrapunctusX/contrapunctusX.ly
+kdf1,Contrapunctus I,J. S. Bach,Mutopia-2016/07/21-693,Pierre-Luc Gauthier,CC0-1.0,ftp/BachJS/BWV1080/contrapunctusI/contrapunctusI-lys/contrapunctusI.ly
+kdf8,Contrapunctus VIII,J. S. Bach,Mutopia-2006/04/18-739,Arnaud Gossart,CC0-1.0,ftp/BachJS/BWV1080/contrapunctusVIII/contrapunctusVIII.ly
+wtk1,Fugue in C major,J. S. Bach,Mutopia-2013/03/22-4,Andreas Scherer,CC0-1.0,ftp/BachJS/BWV846/wtk1-fugue1/wtk1-fugue1.ly
+lobet,"Lobet den Herrn, alle Heiden",J. S. Bach,Mutopia-2009/03/09-1642,Dieter Leber,CC0-1.0,ftp/BachJS/BWV230/bach_BWV_230_Lobet_den_Herrn_alle_Heiden/bach_BWV_230_Lobet_den_Herrn_alle_Heiden.ly
+nunc,Nunc dimittis,Felix Mendelssohn,Mutopia-2016/10/28-2139,Jonathan Scholbach,CC0-1.0,ftp/Mendelssohn-BartholdyF/O69/MWV60/Nunc-dimittis/Nunc-dimittis.ly
+oyseaux,Le Chant des oiseaux,Clément Janequin,Mutopia-2006/12/01-796,Till Rettig,CC0-1.0,ftp/JanequinC/Oyseaux-Endfassung/Oyseaux-Endfassung.ly
+avemaris,"Ave maris stella, second verse",Jean Titelouze,Mutopia-2013/03/23-599,Gérard Gréco,CC0-1.0,ftp/TitelouzeJ/Ave_Maris_Stella-2e_verset/Ave_Maris_Stella-2e_verset.ly
+pange,"Pange lingua, second verse",Jean Titelouze,Mutopia-2013/03/23-567,Gérard Gréco,CC0-1.0,ftp/TitelouzeJ/Pange_Lingua-2e_verset/Pange_Lingua-2e_verset.ly
+c269,Aus meines Herzens Grunde,J. S. Bach,Mutopia-2013/03/22-378,Laurent Ducos,CC0-1.0,ftp/BachJS/BWV269/bwv_269/bwv_269.ly
+c347,"Ich dank dir, lieber Herre",J. S. Bach,Mutopia-2016/04/25-379,Laurent Ducos,CC0-1.0,ftp/BachJS/BWV347/bwv347/bwv347.ly
+haupt,O Haupt voll Blut und Wunden,J. S. Bach,Mutopia-2013/03/22-107,dwb,CC0-1.0,ftp/BachJS/O_Haupt_voll_Blut/O_Haupt_voll_Blut.ly
+paulus3,Allein Gott in der Höh sei Ehr,Felix Mendelssohn,Mutopia-2013/02/21-490,Kris Van Bruwaene,CC0-1.0,ftp/Mendelssohn-BartholdyF/O36/paulus_3/paulus_3.ly
+paulus9,"Dir, Herr, dir will ich mich ergeben",Felix Mendelssohn,Mutopia-2013/02/21-491,Kris Van Bruwaene,CC0-1.0,ftp/Mendelssohn-BartholdyF/O36/paulus_9/paulus_9.ly
+old100,Old Hundredth,Genevan Psalter,Mutopia-2015/01/17-90,Peter Chubb,CC0-1.0,ftp/BourgeoisL/Old100/Old100.ly
+stanne,St Anne,William Croft,Mutopia-2008/02/19-1290,Steve Dunlop,CC0-1.0,ftp/CroftW/st_anne/st_anne.ly
+ros,Es ist ein Ros entsprungen,Michael Praetorius,Mutopia-2008/01/13-1240,Steve Dunlop,CC0-1.0,ftp/Anonymous/es_ist_ein_ros/es_ist_ein_ros.ly
+eventide,Eventide,W. H. Monk,Mutopia-2008/01/13-1241,Steve Dunlop,CC0-1.0,ftp/MonkWH/eventide/eventide.ly
+nicaea,Nicaea,J. B. Dykes,Mutopia-2008/02/19-1284,Steve Dunlop,CC0-1.0,ftp/DykesJB/nicaea/nicaea.ly
+melita,Melita,J. B. Dykes,Mutopia-2008/01/13-1260,Steve Dunlop,CC0-1.0,ftp/DykesJB/melita/melita.ly
+lauda,Lauda anima,John Goss,Mutopia-2008/01/13-1254,Steve Dunlop,CC0-1.0,ftp/GossJ/lauda_anima/lauda_anima.ly
+dix,Dix,Conrad Kocher,Mutopia-2008/01/13-1235,Steve Dunlop,CC0-1.0,ftp/KocherC/dix/dix.ly
+regent,Regent Square,Henry Smart,Mutopia-2008/02/19-1288,Steve Dunlop,CC0-1.0,ftp/SmartHT/regent_square/regent_square.ly
+leoni,Leoni,Traditional,Mutopia-2016/11/01-525,Peter Chubb,CC0-1.0,ftp/Anonymous/Leoni/Leoni.ly
+winchester,Winchester New,"Hamburg, 1690",Mutopia-2016/11/01-197,Peter Chubb,CC0-1.0,ftp/Anonymous/WinchesterNew/WinchesterNew.ly
+stainer,Love Divine,John Stainer,Mutopia-2013/03/03-193,Peter Chubb,CC0-1.0,ftp/StainerJ/LoveDivine/LoveDivine.ly
+diademata,Diademata,George Elvey,Mutopia-2005/01/18-524,Peter Chubb,CC0-1.0,ftp/ElveyGJ/Diademata/Diademata.ly
+cwm,Cwm Rhondda,John Hughes,Mutopia-2005/01/18-523,Peter Chubb,CC0-1.0,ftp/HughesJ/CwmRhondda/CwmRhondda.ly
+adeste,Adeste fideles,J. F. Wade,Mutopia-2008/01/13-1220,Steve Dunlop,CC0-1.0,ftp/WadeJF/adeste_fideles/adeste_fideles.ly
+noel,The First Noel,Traditional,Mutopia-2008/01/13-1243,Steve Dunlop,CC0-1.0,ftp/Traditional/first_noel/first_noel.ly
+denio,St Denio,Welsh traditional,Mutopia-2008/02/19-1291,Steve Dunlop,CC0-1.0,ftp/Traditional/st_denio/st_denio.ly
+stille,Stille Nacht,Franz Xaver Gruber,Mutopia-2008/02/19-1295,Steve Dunlop,CC0-1.0,ftp/GruberFX/stille_nacht/stille_nacht.ly

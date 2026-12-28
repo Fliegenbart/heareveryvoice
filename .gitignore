@@ -1,0 +1,6 @@
+node_modules/
+tools/scores/build/
+__pycache__/
+tests/e2e/shots/
+.DS_Store
+.env*

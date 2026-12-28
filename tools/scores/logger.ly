@@ -1,0 +1,30 @@
+#(define ids (make-hash-table 31))
+#(define cnt 0)
+#(define scorecount 0)
+#(define (ctxkey c) (let ((h (hashq-ref ids c #f))) (or h (begin (set! cnt (+ cnt 1)) (hashq-set! ids c cnt) cnt))))
+#(define (findup c name) (cond ((not (ly:context? c)) #f) ((eq? (ly:context-name c) name) c) (else (findup (ly:context-parent c) name))))
+#(define (note-logger ctx)
+  (make-engraver
+    (listeners
+      ((note-event engraver ev)
+        (let* ((p (ly:event-property ev 'pitch)) (m (ly:context-current-moment ctx)) (l (ly:event-property ev 'length))
+               (st (or (findup ctx 'Staff) ctx)) (sc (findup ctx 'Score)))
+          (if (ly:pitch? p)
+          (format (current-error-port) "@N ~a|~a|~a|~a|~a|~a|~a|~a|~a|~a|~a\n" (ctxkey sc) (ctxkey st) (ly:context-id st) (ctxkey ctx) (ly:context-id ctx)
+             (ly:moment-main m) (ly:moment-grace m) (ly:moment-main l) (+ 60 (ly:pitch-tones p) (ly:pitch-tones p) ) (ly:pitch-steps p) (ly:pitch-alteration p)) )
+        (force-output (current-error-port)) ))
+      ((tie-event engraver ev) (format (current-error-port) "@T ~a|~a\n" (ctxkey ctx) (ly:moment-main (ly:context-current-moment ctx))) (force-output (current-error-port))))))
+#(define (ts-logger ctx)
+  (make-engraver
+   ((process-music engraver)
+     (let ((b (ly:context-property ctx 'measureLength)) (pos (ly:context-property ctx 'measurePosition)) (f (ly:context-property ctx 'timeSignatureFraction)))
+       (if (not (equal? (cons b f) (hashq-ref ids 'ts #f)))
+         (begin (hashq-set! ids 'ts (cons b f)) (format (current-error-port) "@M ~a|~a|~a|~a\n" (ly:moment-main (ly:context-current-moment ctx)) (if (ly:moment? b) (ly:moment-main b) b) (ly:moment-main pos) f) (force-output (current-error-port))))))))
+#(define (key-logger ctx)
+  (make-engraver
+   ((process-music engraver)
+     (let ((k (ly:context-property ctx 'keyAlterations)))
+       (if (not (equal? k (hashq-ref ids ctx 'none*)))
+        (if (not (equal? k (hashq-ref ids (ctxkey ctx) #f)))
+         (begin (hashq-set! ids (ctxkey ctx) k) (format (current-error-port) "@K ~a|~a|~a\n" (ctxkey ctx) (ly:moment-main (ly:context-current-moment ctx)) k) (force-output (current-error-port)))))))))
+\layout { \context { \Staff \consists #key-logger } \context { \Score \consists #ts-logger } \context { \Voice \consists #note-logger } }

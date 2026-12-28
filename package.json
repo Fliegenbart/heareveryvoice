@@ -1,0 +1,12 @@
+{
+  "name": "hear-every-voice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ear training for polyphonic listening",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node tests/pitch.js && node tests/score.js && node tests/tasks.js",
+    "test:browser": "node tests/e2e/groups.js && node tests/e2e/singing.js && node tests/e2e/state.js"
+  },
+  "devDependencies": { "puppeteer-core": "^26.3.0" }
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hear Every Voice</title>
+<meta name="claude:search" content="Hear Every Voice is ear training for polyphonic listening with real music by Bach, Mendelssohn, Titelouze and classic hymns. You count voices, follow one line, hear contrary motion, find the fugue subject, pick a note out of a chord or hold your own choir part against the others. Difficulty adapts, a listening room mixes every voice, and scores appear as coloured ribbons on a grand staff. For choir singers, organists, music students and curious listeners. Aural skills, counterpoint, dictation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<link rel="icon" href="data:,">
+<style>
+/* The stage (velvet red) always shows music. The surface below always holds words and controls. Colour always means a voice. */
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#150d0f);--ink:light-dark(#22131a,#f6edec);--soft:light-dark(#6d5a60,#b9a5a8);--line:light-dark(#e6dcdd,#3a272b);
+  --velvet:light-dark(#6a1226,#5a1020);--deep:light-dark(#4d0a1a,#3c0915);--on:#fff6f1;--onsoft:#e9c3c3;
+  --act:light-dark(#6a1226,#ffd9cf);--acton:light-dark(#fff,#3c0915);--hover:light-dark(#f8f1f1,#22161a);
+  --good:light-dark(#156a45,#7fd6a8);--goodbg:light-dark(#e4f4ec,#12301f);--badbg:light-dark(#f3ecec,#2a1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #ff9d7a;outline-offset:2px;border-radius:8px}
+.wrap{max-width:1000px;margin-inline:auto;padding-inline:max(20px,4vw)}
+.btn{min-height:48px;padding:0 22px;border-radius:24px;background:var(--act);color:var(--acton);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default}.btn.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.quiet:hover{background:var(--hover)}
+.link{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--soft)}.link:hover{color:var(--ink)}
+.velvet{background:var(--velvet);color:var(--on)}
+.velvet .btn{background:var(--on);color:#5a1020}.velvet .btn.quiet{background:none;color:var(--on);box-shadow:inset 0 0 0 1.5px #ffffff55}.velvet .btn.quiet:hover{background:#ffffff14}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}svg.i.f{fill:currentColor;stroke:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-block:10px}
+header .wrap{display:flex;align-items:center;gap:4px}
+header b{white-space:nowrap;font-size:20px;font-weight:800;letter-spacing:-.02em;margin-right:auto;overflow:hidden}
+header nav{display:flex;gap:2px}
+header nav a,header .tool{min-height:44px;padding:0 13px;display:inline-flex;align-items:center;color:var(--onsoft);text-decoration:none;font-weight:500;border-radius:10px;white-space:nowrap}
+header nav a[aria-current=page]{color:var(--on);font-weight:700;box-shadow:inset 0 -3px 0 var(--on);border-radius:0}
+header a:hover,header .tool:hover{color:var(--on)}
+claude-comment,claude-share{--claude-color:#fff6f1;--claude-background:transparent}
+@media(max-width:680px){header{padding-block:4px 6px}header .wrap{flex-wrap:wrap;gap:0 4px}header nav{order:9;width:100%;justify-content:space-between}header nav a{padding:0 6px}header .tool{margin-right:-13px}}
+</style>
+<header class="velvet">
+  <div class="wrap">
+    <b>Hear Every Voice</b>
+    <nav aria-label="Sections"><a href="#practice">Practice</a><a href="#listening-room">Listening Room</a><a href="#progress">Progress</a></nav>
+    <button class="tool" id="openSet" aria-label="Settings"><svg class="i"><path d="M3 6h9M17 6h1M3 15h1M9 15h9"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="6.5" cy="15" r="2.3"/></svg></button>
+    <claude-comment></claude-comment><claude-share></claude-share>
+  </div>
+</header>
+
+<style>
+#hero{padding:clamp(18px,4vw,40px) 0 0}
+#hero .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+#hero h1{font-size:clamp(34px,5.6vw,54px)}#hero p{color:var(--onsoft);margin-top:12px;max-width:54ch}
+#heroRoll{display:block;width:100%;height:clamp(250px,38vw,360px);margin-top:22px;cursor:pointer}
+#hero .cap{display:flex;gap:14px;align-items:center;padding-block:10px 18px;color:var(--onsoft);font-size:14px}
+@media(max-width:720px){#hero .top{grid-template-columns:minmax(0,1fr)}}
+#list{padding-block:clamp(24px,4vw,44px) 60px}
+#list h2{font-size:26px;margin-bottom:12px}
+.ex{width:100%;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,220px) 24px;gap:6px 24px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.ex:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.ex b{font-size:19px;font-weight:700;display:block;color:var(--ink)}.ex span{color:var(--soft);font-size:15px}
+.lv{display:grid;gap:7px}.lv,.ex .lv{font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.steps i{height:7px;border-radius:2px;background:linear-gradient(90deg,var(--act) var(--p,0%),var(--line) var(--p,0%))}
+@media(max-width:560px){.ex{grid-template-columns:minmax(0,1fr) 92px;gap:6px 16px}.ex>svg{display:none}.ex span{font-size:14px}.steps{gap:2px}}
+</style>
+<main id="practice">
+  <section class="velvet" id="hero">
+    <div class="wrap">
+      <div class="top">
+        <div><h1>Listen in four parts</h1><p id="heroText"></p></div>
+        <button class="btn" id="go"></button>
+      </div>
+    </div>
+    <canvas id="heroRoll" role="img" aria-label="The opening of Contrapunctus I as four coloured ribbons on a grand staff"></canvas>
+    <div class="wrap cap"><button class="btn quiet" id="heroPlay" style="min-height:44px"></button><span>Contrapunctus I from The Art of Fugue. Four voices enter one after another with the same subject.</span></div>
+  </section>
+  <section class="wrap" id="list"><h2>Practise one skill</h2><div id="exList"></div></section>
+</main>
+
+<style>
+#task .bar{display:flex;align-items:center;gap:16px;padding-top:4px;font-size:15px}
+#dots{flex:1;display:flex;gap:4px}#dots i{flex:1;height:5px;border-radius:3px;background:#ffffff2b}#dots i.y{background:var(--on)}#dots i.n{background:#ffffff70;height:2px;margin-top:1.5px}#dots i.c{background:#ff9d7a}
+#field{position:relative;height:clamp(230px,44vh,430px)}
+#field canvas{position:absolute;inset:0;width:100%;height:100%}
+#big{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;background:var(--on);color:#5a1020;display:grid;place-items:center}#big svg{width:38px;height:38px}
+#status{position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:700;font-size:18px;pointer-events:none}
+#aid{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--onsoft);padding-block:8px 14px}
+#mix{display:flex;gap:8px;flex-wrap:wrap;padding-block:8px 14px}
+#mix button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #ffffff45;font-weight:500;display:inline-flex;gap:9px;align-items:center}#mix button[aria-pressed=true]{background:var(--on);color:#4d0a1a;font-weight:700}
+#mix i,.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #0003}
+#ask{padding-block:clamp(20px,3vw,34px) 70px}
+#ask h1{font-size:clamp(25px,3.6vw,36px)}
+#opt{display:grid;gap:10px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+#opt.rows{grid-template-columns:minmax(0,1fr)}
+.o{min-height:60px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px;font-weight:700;font-size:18px;line-height:1.25;text-align:left;width:100%}
+.o em{display:block;font-style:normal;font-weight:400;font-size:14px;color:var(--soft)}
+button.o:hover:not(:disabled),.o button:hover:not(:disabled){background:var(--hover)}
+.o small{font-size:13px;font-weight:500;color:var(--soft);min-width:12px}.o .m{margin-left:auto}
+.o.r{background:var(--goodbg);box-shadow:inset 0 0 0 2.5px var(--good);color:var(--good)}.o.r small,.o.r em,.o.r .take{color:inherit}.o.f{background:var(--badbg)}.o.f>span,.o.f .hear{text-decoration:line-through;text-decoration-thickness:2px}.o.w{opacity:.55}
+.o.curve svg.k{flex:1;height:62px;fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.o.tune{padding:0;overflow:hidden;gap:0}.o.tune button{min-height:60px;display:flex;align-items:center;gap:12px;padding:0 18px}.o.tune .hear{flex:1;font-weight:700}.o.tune .take{color:var(--act);font-weight:700;border-left:1.5px solid var(--line)}
+@media(hover:none){.o small{display:none}}
+#own{margin-top:16px;display:grid;gap:14px;justify-items:start}#own .row{display:flex;gap:10px;flex-wrap:wrap}#own p{max-width:62ch}
+#hold{width:min(100%,420px);height:14px;border-radius:7px;background:var(--line);overflow:hidden}#hold i{display:block;height:100%;width:0;background:var(--act);transition:width .08s linear}
+#keys{position:relative;width:min(100%,560px);height:168px;border-radius:0 0 12px 12px;touch-action:none;user-select:none;-webkit-user-select:none}
+#keys button{position:absolute;top:0;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:14px;font-weight:700}
+#keys .wk{height:100%;background:#fff;color:#6d5a60;box-shadow:inset 0 0 0 1px #c9b9bc}#keys .bk{height:62%;background:#22131a;color:#fff;z-index:1}
+#keys button[aria-pressed=true]{background:#ff9d7a;color:#22131a}#keys button:focus-visible{z-index:2;border-radius:0 0 8px 8px}
+#verdict{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center}
+#verdict h2{font-size:24px;margin-bottom:4px}#verdict h2.yes{color:var(--good)}#verdict p{max-width:62ch}#verdict small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+@media(max-width:600px){#field{height:clamp(210px,31vh,270px)}#big{width:80px;height:80px;margin:-40px}#mix button{padding:0 13px;font-size:15px}#verdict{grid-template-columns:minmax(0,1fr)}#verdict .btn{width:100%}}
+</style>
+<main id="task" hidden>
+  <section class="velvet">
+    <div class="wrap bar"><b id="exName"></b><div id="dots" aria-hidden="true"></div><button id="quit" style="min-height:44px;font-weight:700">End</button></div>
+    <div id="field"><canvas id="roll" role="img" aria-label="Score"></canvas><div id="status" role="status"></div><button id="big" aria-label="Play"><svg class="i f" viewBox="0 0 20 20"><path d="M5 2.5v15l13-7.5z"/></svg></button></div>
+    <div class="wrap"><div id="aid"><span id="aids"></span><span id="times"></span></div><div id="mix" role="group" aria-label="Listen to single voices" hidden></div></div>
+  </section>
+  <section class="wrap" id="ask">
+    <h1 id="prompt"></h1>
+    <div id="opt"></div>
+    <div id="own" hidden></div>
+    <div id="verdict" hidden><div aria-live="polite"><h2 id="vT"></h2><p id="vE"></p><small id="vS"></small></div><button class="btn" id="next">Next</button></div>
+  </section>
+</main>
+
+<style>
+#done .velvet{padding-block:clamp(28px,6vw,64px)}#done h1{font-size:clamp(34px,6vw,52px)}#done .velvet p{color:var(--onsoft);margin-top:12px;font-size:18px;max-width:58ch}
+#sum{padding-block:14px 30px}#sum div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}#sum b{font-size:19px;font-weight:700}#sum span{color:var(--soft)}#sum strong{font-size:19px;min-width:140px;text-align:right}
+@media(max-width:480px){#sum div{grid-template-columns:minmax(0,1fr) auto}#sum b{grid-column:1/-1}}
+#done .act{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:60px}
+</style>
+<main id="done" hidden>
+  <section class="velvet"><div class="wrap"><h1 id="dT"></h1><p id="dP"></p></div></section>
+  <section class="wrap"><div id="sum"></div><div class="act"><button class="btn" id="again">Another session</button><button class="btn quiet" id="home">Back to overview</button></div></section>
+</main>
+
+<style>
+#listening-room .head{padding-block:clamp(14px,3vw,30px) 8px;display:grid;gap:14px 24px;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end}
+#listening-room h1{font-size:clamp(28px,4.2vw,40px)}#listening-room .head p{color:var(--onsoft);margin-top:6px}
+select{min-height:48px;padding:0 40px 0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a08088' stroke-width='2.2'/%3E%3C/svg%3E") no-repeat right 15px center;appearance:none;max-width:100%;text-overflow:ellipsis}
+.velvet select{background-color:var(--deep);border-color:#ffffff40;color:var(--on)}
+#roomRoll{display:block;width:100%;height:clamp(270px,44vh,430px);cursor:pointer;touch-action:pan-y}
+#bar{display:flex;gap:16px 22px;align-items:center;flex-wrap:wrap;padding-block:12px 20px}
+#posBox{flex:1;min-width:150px}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--act)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--act)}
+.velvet input[type=range]::-webkit-slider-runnable-track{background:#ffffff38}.velvet input[type=range]::-moz-range-track{background:#ffffff38}.velvet input[type=range]::-webkit-slider-thumb{background:var(--on)}.velvet input[type=range]::-moz-range-thumb{background:var(--on)}
+#barT{font-variant-numeric:tabular-nums;min-width:104px;text-align:right}
+#desk{padding-block:24px 60px;display:grid;gap:34px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+#desk h2{font-size:22px;margin-bottom:12px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.st b{display:flex;gap:11px;align-items:center;font-weight:700}
+.tg{min-height:44px;padding:0 15px;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:500}.tg:hover{background:var(--hover)}.tg[aria-pressed=true]{background:var(--act);color:var(--acton);box-shadow:none;font-weight:700}.tg:disabled{opacity:.45;cursor:default}
+.fl{display:grid;gap:6px;margin-bottom:18px;justify-items:start}.fl label,.fl>span{font-weight:700}.fl small{color:var(--soft);font-size:14px}.fl input,.fl select{width:100%}
+@media(max-width:760px){#desk{grid-template-columns:minmax(0,1fr)}#listening-room .head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#bar{gap:4px 14px}#barT{text-align:left;min-width:0;width:100%}}
+</style>
+<main id="listening-room" hidden>
+  <section class="velvet">
+    <div class="wrap head"><div><h1 id="rT"></h1><p id="rS"></p></div><select id="piece" aria-label="Choose a piece"></select></div>
+    <canvas id="roomRoll" role="img" aria-label="Score as coloured ribbons on a grand staff"></canvas>
+    <div class="wrap" id="bar"><button class="btn" id="roomPlay" style="min-width:122px"></button><div id="posBox"><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Position in the piece"></div><span id="barT"></span></div>
+  </section>
+  <section class="wrap" id="desk">
+    <div><h2>Voices</h2><div id="voices"></div></div>
+    <div><h2>Practice tools</h2>
+      <div class="fl"><button class="tg" id="gaps" aria-pressed="false">Gaps</button><small id="gapsT"></small></div>
+      <div class="fl"><label for="tempo">Tempo <span id="tempoT" style="font-weight:400"></span></label><input type="range" id="tempo" min="40" max="130" step="5" value="85"></div>
+      <div class="fl"><label for="roomSound">Sound</label><select id="roomSound"><option value="piano">Piano</option><option value="organ">Organ</option><option value="strings">Strings</option><option value="winds">Winds</option><option value="mixed">One instrument per voice</option></select></div>
+    </div>
+  </section>
+</main>
+
+<style>
+#progress .velvet{padding-block:clamp(18px,4vw,40px)}
+#progress h1{font-size:clamp(30px,5vw,46px)}#progress .velvet p{color:var(--onsoft);margin-top:10px;max-width:60ch}
+#ears{display:grid;gap:12px;margin-top:26px;max-width:720px}#ears div{display:grid;grid-template-columns:112px minmax(0,1fr) 70px;gap:14px;align-items:center;font-weight:700}#ears i{display:block;height:26px;border-radius:6px;background:#ffffff1c;overflow:hidden}#ears i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:6px}#ears span{text-align:right}
+#progress h2{font-size:24px;margin:34px 0 12px}
+.hi{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,260px) 52px;gap:18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.hi b{font-weight:700}.hi small{display:block;color:var(--soft);font-size:14px;font-weight:400}.hi svg{width:100%;height:40px;overflow:visible}.hi path{fill:none;stroke:var(--act);stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}.hi strong{text-align:right;font-size:22px}
+@media(max-width:560px){.hi{grid-template-columns:minmax(0,1fr) 84px 42px;gap:12px}#ears div{gap:10px}}
+#days{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:3px;height:120px;align-items:end;margin-bottom:6px}#days i{background:var(--act);border-radius:3px 3px 0 0;min-height:3px}#days i.z{background:var(--line)}
+#daysL{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:14px;padding-bottom:60px}
+</style>
+<main id="progress" hidden>
+  <section class="velvet"><div class="wrap"><h1 id="pT"></h1><p id="pP"></p><div id="ears"></div></div></section>
+  <section class="wrap"><h2>Level by skill</h2><div id="levels"></div><h2>Tasks in the last 28 days</h2><div id="days"></div><div id="daysL"></div></section>
+</main>
+
+<style>
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding:26px;width:min(600px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto}dialog::backdrop{background:#1a0509b0}
+dialog .kz{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}dialog h2{font-size:28px}dialog h3{font-size:19px;font-weight:800;margin:26px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:6px;font-size:15px}summary{cursor:pointer;font-weight:700;min-height:32px}details p{margin-top:8px;color:var(--soft)}
+#welcome p{color:var(--soft);margin:10px 0 20px}#who{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#who .o,#part4 .o{font-size:17px}
+#part4{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+#toast{position:fixed;left:0;right:0;bottom:18px;margin:auto;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:24px;font-weight:700;z-index:9}
+</style>
+<dialog id="welcome" aria-labelledby="wT">
+  <h2 id="wT">What brings you here?</h2><p id="wP">Hear Every Voice adjusts the exercises to you. You can change this at any time.</p>
+  <div id="who"></div><div id="part4" hidden></div>
+  <button class="link" id="skip" style="margin-top:14px">Skip</button>
+</dialog>
+<dialog id="settings" aria-labelledby="sT">
+  <div class="kz"><h2 id="sT">Settings</h2><button class="tg" id="closeSet">Close</button></div>
+  <div class="fl"><span>I am</span><div class="wahl" id="wWho"></div></div>
+  <div class="fl"><span>My voice</span><div class="wahl" id="wVoice"></div><small>Exercises favour this part.</small></div>
+  <h3>Sound</h3>
+  <div class="fl"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100"></div>
+  <div class="fl"><span>Practice sound</span><div class="wahl" id="wSound"></div><small>“By level” starts with a different instrument for each voice and ends with plain piano or organ.</small></div>
+  <div class="fl"><span>Pitch</span><div class="wahl" id="wPitch"></div></div>
+  <div class="fl"><label for="temper">Temperament</label><select id="temper"><option value="equal">Equal</option><option value="vallotti">Vallotti</option><option value="werckmeister">Werckmeister III</option><option value="meantone">Quarter-comma meantone</option></select></div>
+  <h3>Sessions</h3>
+  <div class="fl"><span>Tasks per session</span><div class="wahl" id="wLen"></div></div>
+  <div class="fl"><span>Answer single notes by</span><div class="wahl" id="wAnswer"></div></div>
+  <div class="fl"><span>“Hold your part” in sessions</span><div class="wahl" id="wPart"></div><small>You sing with a microphone and headphones. Without a microphone you judge yourself.</small></div>
+  <div class="fl"><span>Terms for motion</span><div class="wahl" id="wTerms"></div><small>Exam terms separate parallel from similar motion early on.</small></div>
+  <h3>Your data</h3>
+  <div class="fl"><button class="btn quiet" id="reset">Reset progress</button><small id="syncT">Saved in this browser.</small></div>
+  <div class="fl" id="instBox" hidden><button class="btn quiet" id="inst"></button></div>
+  <details><summary>Keyboard shortcuts</summary><p>Space: play, then next task. 1 to 4: answer. S: bring out the voice in question. Esc: end the session.</p></details>
+  <details><summary>Credits</summary><p>Scores: public domain and CC0 editions from the Mutopia Project (mutopiaproject.org), typeset by its volunteers.</p><p>Piano: Salamander Grand Piano by Alexander Holm, CC BY 3.0. Strings, winds and organ: Versilian Studios Chamber Orchestra 2 Community Edition, CC0. Music symbols: Bravura by Steinberg, SIL Open Font License. Typeface: Schibsted Grotesk, SIL Open Font License.</p></details>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="js/glyphs.js"></script>
+<script src="js/music.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pitch.js"></script>
+<script src="js/staff.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
