@@ -1,5 +1,7 @@
 # Hear Every Voice
 
+For the native iPhone app, start with [docs/IPHONE.md](docs/IPHONE.md) and [ios/README.md](ios/README.md). The following instructions cover the separate browser app.
+
 Ear training for polyphonic listening. Static web app in `app/`: plain scripts, no framework, no build step.
 Read `docs/UEBERGABE.md` first for status, decisions and next steps. Speak German with David; everything a user of the app sees is British English.
 

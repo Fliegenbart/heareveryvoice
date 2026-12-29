@@ -1,5 +1,7 @@
 # Übergabe an Claude Code
 
+Diese Übergabe beschreibt die Web-App. Für die native iPhone-App gibt es eine [eigene Übergabe mit Xcode-Anleitung](IPHONE.md).
+
 Stand: 28. Dezember 2026
 
 ## Was es ist

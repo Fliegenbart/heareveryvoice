@@ -4,3 +4,22 @@ __pycache__/
 tests/e2e/shots/
 .DS_Store
 .env*
+
+# Xcode local state, builds and signing material. Keep shared schemes in Git.
+xcuserdata/
+*.xcuserstate
+DerivedData/
+*.xcresult/
+*.xcarchive/
+*.dSYM/
+*.ipa
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.cer
+*.key
+*.pem
+ios/build/
+ios/.build/
+ios/*.xcodeproj/project.xcworkspace/

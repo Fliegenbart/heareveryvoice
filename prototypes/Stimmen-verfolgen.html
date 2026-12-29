@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hear Every Voice · Stimmen verfolgen</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#301c22;--muted:#715962;--wine:#911c3b;--tan:#f4eae3;--line:#e4d4cb;--teal:#086968}
+body{margin:0;background:#fdf8f3;color:var(--ink);font:16px/1.42 system-ui,sans-serif}
+header{background:radial-gradient(ellipse at 38% 30%,#ac3445,#590d29 99%);color:#fff3dd}
+.wrap,main{max-width:560px;margin:auto;padding:0 20px}
+nav,.flex,.switch,.plays{display:flex;align-items:center;justify-content:space-between;gap:8px}
+nav{padding:21px 0 2px;font:600 21px/1.1 Georgia,serif;letter-spacing:-.7px}
+nav span{display:flex;align-items:center;gap:10px}
+#counter{font:500 13px/1.3 system-ui;letter-spacing:0;font-variant-numeric:tabular-nums}
+#graph{display:block;width:100%;height:clamp(125px,20vh,180px)}
+#status{text-align:center;font-size:13px;padding:0 0 13px;color:#ffe9df;min-height:32px}
+main{padding-top:18px;padding-bottom:24px}
+.switch{background:var(--tan);border-radius:24px;gap:3px;padding:3px}
+button,input,select{font:inherit;cursor:pointer;touch-action:manipulation}
+button,select{color:var(--wine);font-weight:620;font-size:15px;min-height:44px;background:var(--tan);border:none;border-radius:26px;padding:7px 12px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #228a92;outline-offset:3px}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+.switch button{flex:1;min-height:38px;line-height:1.13;font-size:14px;padding:6px 3px;color:#614343}
+.switch [aria-pressed=true]{background:white;box-shadow:0 1px 5px #4e0b2220;color:var(--wine)}
+h1{font:600 clamp(26px,5vw,33px)/1.12 Georgia,serif;letter-spacing:-.8px;margin:20px 0 8px;text-wrap:balance}
+p{margin:0 0 15px;color:var(--muted);font-size:15px}
+.flex{margin:7px 0 14px;font-size:14px;color:#51353c}
+label{display:flex;align-items:center;gap:6px;min-height:44px}
+input{width:18px;height:18px;accent-color:var(--wine);margin:0}
+select{font-size:14px;background:none;border:1px solid var(--line);color:#51353c;max-width:56%}
+.plays{margin-bottom:10px;flex-wrap:wrap}
+.plays button{flex:1;padding:8px 7px;min-height:46px}
+.main{color:white;background:var(--wine);width:100%;font-size:16px;min-height:50px}
+.plays button:only-child{font-size:16px;min-height:50px}
+#grid{margin:14px 0 10px}
+.line{display:grid;grid-template-columns:58px repeat(var(--choices),minmax(0,1fr));align-items:center;gap:6px;border-top:1px solid var(--line);padding:10px 0}
+.line strong{font-size:14px;font-weight:650}
+.line button{border:1.5px solid var(--line);border-radius:12px;background:#fffcf8;display:grid;place-items:center;min-height:53px;padding:4px;color:#69404a}
+.line button svg{width:100%;max-width:66px}
+.line button[aria-pressed=true]{background:#92203e;color:#fff;border-color:#92203e}
+.line button.good{background:#d7eee6;color:#10584a;border-color:#328571;opacity:1}
+.line button.bad{background:#fce5de;color:#9e342b;border-color:#bb6559;opacity:1}
+.line small{display:block;font-size:12px}
+details{margin-top:22px;border-top:1px solid var(--line);padding:16px 0 0}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--wine);padding-bottom:10px}
+details p,footer{font-size:13px}
+footer{color:var(--muted);margin:12px 0}
+#action[hidden]{display:none}
+@media(max-width:365px){.wrap,main{padding-left:14px;padding-right:14px}.line{grid-template-columns:49px repeat(var(--choices),minmax(0,1fr));gap:4px}nav{font-size:18px}.flex,select{font-size:13px}.line strong{font-size:13px}#counter{font-size:12px}}
+</style>
+<header><div class="wrap">
+<nav><span><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><g transform="rotate(12 13 14)" stroke-linecap="round" stroke-width="4"><path d="M4 10v10" stroke="#ffd277"/><path d="M10 4v20" stroke="#ff9a78"/><path d="M16 8v14" stroke="#85dede"/><path d="M22 11v9" stroke="#fff9e6"/></g></svg>Hear Every Voice</span><span id="counter"></span></nav>
+<svg id="graph" viewBox="0 0 380 147" aria-hidden="true"></svg>
+<div id="status" role="status"></div>
+</div></header>
+<main>
+<div class="switch" aria-label="Stimmenzahl"><button id="two">Zwei Stimmen</button><button id="three">Drei Stimmen</button></div>
+<h1 id="title"></h1>
+<p id="guide"></p>
+<div class="flex"><label><input id="help" type="checkbox" checked>Klanghilfe</label><select aria-label="Länge der Übung" id="level"><option value="2">3 Töne · leicht</option><option value="4">4 Töne · schwerer</option></select></div>
+<div class="plays" id="plays"></div>
+<div id="grid"></div>
+<button class="main" id="action" hidden>Auflösen</button>
+<details><summary>Wie übe ich damit?</summary>
+<p>Lege beide Hände vor dich. Führe rechts die obere, links die untere Stimme mit. Bewege die Hände bei steigenden Tönen nach oben und bei fallenden nach unten. Bei drei Stimmen kannst du die Mitte zusätzlich leise summen.</p>
+<p>Alle Linien kehren zu ihrem eigenen Anfangston zurück. Jede Stimme kann einen beliebigen der gezeigten Wege nehmen, auch denselben wie eine andere Stimme. Entscheide dich für jede Zeile, bevor du auflöst.</p>
+<p>Die Klanghilfe verteilt die Stimmen im Stereobild und gibt ihnen verschiedene Klangfarben. Ohne Hilfe klingen alle mit derselben Klangfarbe aus der Mitte. Kopfhörer helfen beim Üben.</p>
+<p>Die Anzeige oben zählt nur Versuche mit einmaligem Hören. Dafür müssen alle Stimmen stimmen. Beim zweiten Hören kannst du frei üben. Nach der Lösung hörst du jede Stimme einzeln oder alle gemeinsam. Wechsle erst danach zu drei Stimmen oder längeren Linien.</p>
+</details><footer>Kurze Hörübungen · Offline im Browser · Keine Aufnahme</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Oben','Mitte','Unten'], paints=['#ffce7e','#ffad9e','#83e5dc'];
+const patterns=[[0,1,0],[0,-1,0],[0,1,2,0],[0,1,-1,0],[0,-1,1,0],[0,-1,-2,0]];
+const labels=['auf, ab','ab, auf','auf, auf, ab','auf, ab, auf','ab, auf, ab','ab, ab, auf'];
+const pitch=[[76,77,79,81,83],[60,62,64,65,67],[45,47,48,50,52]];
+const step=.78, stats={};
+let lanes=[0,2], choices=[0,1], answer=[], picked=[], transpose=0, heard=0, attempts=0, reveal=false, running=false, ctx, actx, raf, start, duration, current=-1, epoch=0;
+function score(){let key=lanes.length+'-'+choices.length+'-'+$('help').checked; return stats[key] ||= {all:0,hits:0}}
+function create(n=lanes.length){
+  cancel();lanes=n===2?[0,2]:[0,1,2];choices=$('level').value==='2'?[0,1]:[2,3,4,5];
+  answer=lanes.map(()=>choices[Math.floor(Math.random()*choices.length)]);
+  picked=lanes.map(()=>null);heard=0;attempts=0;reveal=false;transpose=[-3,-2,0,2,3][Math.floor(Math.random()*5)];render();
+}
+function cancel(){
+ epoch++;cancelAnimationFrame(raf);if(actx){actx.disconnect();actx=null}running=false;current=-1
+}
+function line(values,x,y,dx,dy,color,width){
+ const pts=values.map((v,i)=>[x+i*dx,y-v*dy]);
+ return '<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>'+pts.map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="'+(width*1.22)+'" fill="'+color+'"/>').join('')
+}
+function graph(active=-1){
+ const n=patterns[answer[0]].length, dx=273/(n-1);
+ let s='';
+ for(let i=0;i<n;i++)s+='<path d="M'+(81+dx*i)+' 5v137" stroke="#ffeddc" opacity="'+(i===active ? .39 : .10)+'" stroke-width="'+(i===active?3:1)+'"/>';
+ lanes.forEach((lane,i)=>{
+   let mid=(i+.5)*147/lanes.length;
+   s+='<g opacity="'+(current===-1||current===lane?1:.27)+'"><text x="1" y="'+(mid+5)+'" font-size="15" font-weight="550" fill="'+paints[lane]+'">'+names[lane]+'</text>';
+   if(reveal)s+=line(patterns[answer[i]],81,mid,dx,n===3?15:9,paints[lane],2.7);
+   else for(let j=0;j<n;j++)s+='<rect x="'+(81+j*dx-12)+'" y="'+(mid-3)+'" width="24" height="6" rx="3" fill="'+paints[lane]+'" opacity="'+(j===active?1:.47)+'"/>';
+   if(active>=0)s+='<circle cx="'+(81+dx*active)+'" cy="'+(mid-(reveal?patterns[answer[i]][active]*(n===3?15:9):0))+'" r="7" stroke="#fff7ec" stroke-width="2.8" fill="#932645"/>';
+   s+='</g>'
+ });
+ $('graph').innerHTML=s
+}
+function render(){
+ let tally=score();
+ $('counter').textContent=tally.all?tally.hits+' / '+tally.all+' auf Anhieb':'Hörübung';
+ $('two').setAttribute('aria-pressed',lanes.length===2);$('three').setAttribute('aria-pressed',lanes.length===3);
+ $('two').disabled=$('three').disabled=$('level').disabled=$('help').disabled=running;
+ const count=answer.filter((a,i)=>a===picked[i]).length, all=count===answer.length;
+ $('title').textContent=reveal?(all?'Alle Stimmen erkannt':count+' von '+lanes.length+' Stimmen'):(heard?'Welchen Weg nahm jede Stimme?':'Hör die Linien zusammen');
+ $('guide').textContent=reveal?(all?'Hör den Verlauf noch einmal mit den Linien mit oder probiere eine neue Folge.':'Grün zeigt den richtigen Weg. Höre die verpasste Stimme solo und dann alle zusammen.'):(heard?'Wähle für jede Stimme eine Linie. Mehrere Stimmen können den gleichen Weg nehmen.':('Bewege die rechte Hand mit der hohen Stimme und die linke mit der tiefen. '+(lanes.length===3?'Summe die mittlere leise mit.':'Alle Stimmen kehren zum Anfangston zurück.')));
+ $('status').textContent=running?'Hör zu …':reveal?(attempts>1?'Übungsrunde ohne Wertung':'Nach dem ersten Hören ausgewertet'):attempts>1?'Freies Üben · ohne Wertung':heard?'Einmal gehört · noch keine Lösung':'Erst hören, dann alle Wege wählen';
+ $('plays').replaceChildren();
+ function playButton(label,lane,primary=false){
+  let b=document.createElement('button');b.textContent=running&&current===lane?'■ Stopp':'▶ '+label;
+  b.className=primary?'main':'';b.disabled=running&&current!==lane;
+  b.onclick=()=>{if(running){cancel();render()}else play(lane)};$('plays').append(b)
+ }
+ playButton(reveal?'Alle':heard?'Noch einmal ohne Wertung':lanes.length===2?'Beide hören':'Alle drei hören',-1,true);
+ if(reveal)lanes.forEach(lane=>playButton(names[lane],lane));
+ const grid=$('grid');grid.replaceChildren();grid.style.setProperty('--choices',choices.length);
+ if(heard)lanes.forEach((lane,i)=>{
+  let row=document.createElement('div');row.className='line';let label=document.createElement('strong');label.textContent=names[lane];row.append(label);
+  if(reveal)label.innerHTML+='<small style="color:'+(picked[i]===answer[i]?'#126750':'#a03c32')+'">'+(picked[i]===answer[i]?'Richtig':'Fehler')+'</small>';
+  choices.forEach(a=>{
+    let b=document.createElement('button');const v=patterns[a];
+    b.innerHTML='<svg viewBox="0 0 68 42" aria-hidden="true">'+line(v,6,21,56/(v.length-1),v.length===3?13:8,'currentColor',2.4)+'</svg>';
+    b.setAttribute('aria-label',names[lane]+', '+labels[a]+(reveal&&a===answer[i]?', Lösung':''));b.setAttribute('aria-pressed',a===picked[i]);
+    if(reveal)b.className=a===answer[i]?'good':a===picked[i]?'bad':'';
+    b.disabled=running||reveal;b.onclick=()=>{picked[i]=a;[...row.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));$('action').disabled=picked.includes(null)};
+    row.append(b)
+  });grid.append(row)
+ });
+ $('action').hidden=!heard;$('action').textContent=reveal?'Neue Folge':'Auflösen';$('action').disabled=running||picked.includes(null);
+ graph();
+}
+async function play(lane){
+ const run=++epoch;
+ try{
+  running=true;current=lane;render();
+  ctx ||= new (window.AudioContext||window.webkitAudioContext)();
+  await ctx.resume();if(run!==epoch)return;
+  actx=ctx.createGain();actx.gain.value=.205/Math.sqrt(lane===-1?lanes.length:1);actx.connect(ctx.destination);
+  if(!reveal)attempts++;start=ctx.currentTime+.085;duration=patterns[answer[0]].length*step;
+  lanes.forEach((id,i)=>{
+    if(lane!==-1&&id!==lane)return;
+    const spread=$('help').checked;
+    let output=actx;
+    if(ctx.createStereoPanner && lane===-1&&spread){output=ctx.createStereoPanner();output.pan.value=[.71,0,-.71][id];output.connect(actx)}
+    let timbre=spread?[[1,.12,.06],[1,.09,.28],[1,.51,.16]][id]:[1,.26,.12];
+    patterns[answer[i]].forEach((note,j)=>{
+      const t=start+step*j,f=440*2**((pitch[id][2+note]+transpose-69)/12);
+      const envelope=ctx.createGain(),g=envelope.gain;envelope.connect(output);
+      g.setValueAtTime(0,t);g.linearRampToValueAtTime(1,t+.032);g.linearRampToValueAtTime(.8,t+.19);g.linearRampToValueAtTime(.66,t+step-.125);g.linearRampToValueAtTime(0,t+step-.018);
+      timbre.forEach((v,k)=>{let osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=f*(k+1);gain.gain.value=v;osc.connect(gain);gain.connect(envelope);osc.start(t);osc.stop(t+step)})
+    })
+  });
+  let shown=-2;
+  function tick(){
+    if(run!==epoch)return;
+    const t=ctx.currentTime-start;
+    if(t>=duration){if(!reveal)heard++;cancel();render();return}
+    const frame=Math.floor(t/step);
+    if(frame!==shown){graph(frame);shown=frame}
+    raf=requestAnimationFrame(tick)
+  }tick()
+ }catch(err){cancel();render();$('status').textContent='Audio konnte nicht starten. Öffne die Datei in Safari oder Chrome.'}
+}
+$('action').onclick=()=>{
+ if(reveal){create();return}
+ if(!heard||running||picked.includes(null))return;
+ reveal=true;if(attempts===1){const tally=score();tally.all++;if(answer.every((a,i)=>picked[i]===a))tally.hits++}render()
+};
+$('two').onclick=()=>{if(lanes.length!==2)create(2)};
+$('three').onclick=()=>{if(lanes.length!==3)create(3)};
+$('level').onchange=$('help').onchange=()=>create();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){cancel();render()}});
+create();
+</script>
+</html>

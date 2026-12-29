@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+d="$(mktemp -d -t BachTrio)"
+cp HearEveryVoice/Resources/{Library,Questions}.json "$d/"
+sed -n '/^struct Note:/,/^}/p' HearEveryVoice/Chorale.swift > "$d/Notes.swift"
+sed '/^struct Lesson {/,$d' HearEveryVoice/Repertoire.swift > "$d/Library.swift"
+sed '/^@Observable @MainActor/,$d' HearEveryVoice/ListeningPlayer.swift > "$d/Render.swift"
+sed '/^extension BachCourse {/,$d' HearEveryVoice/TrioStudy.swift > "$d/Trio.swift"
+sed -n '/^enum Aid:/,/^}/p' HearEveryVoice/BachCoach.swift >> "$d/Trio.swift"
+sed -n '/^@MainActor final class ListeningPlayer {/,/^}/p' Checks/StateCheck.swift >> "$d/Trio.swift"
+echo "struct ConductReport { let accepted: Bool }" >> "$d/Trio.swift"
+xcrun clang -O2 -c HearEveryVoice/Pipes.c -o "$d/Pipes.o"
+xcrun swiftc -parse-as-library -O -import-objc-header HearEveryVoice/Pipes.h "$d/Pipes.o" "$d/"*.swift HearEveryVoice/TrioScore.swift Checks/TrioAudio.swift -o "$d/TrioAudio"
+"$d/TrioAudio"
+echo "$d"

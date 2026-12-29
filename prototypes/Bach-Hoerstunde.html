@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Was macht die andere Stimme? · Hear Every Voice</title>
+<style>
+:root{--ink:#321e26;--paper:#fdf9f3;--wine:#921c3a;--dusk:#715c61;--sand:#f3eae2;--edge:#e7d9d0;--sea:#10686a;--cream:#fff2d6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+button,select{font:inherit;cursor:pointer;touch-action:manipulation;font-weight:600;min-height:44px;color:var(--wine);border-radius:16px;background:var(--sand);border:none;padding:10px 16px;transition:background .16s}
+button:hover{background:#edd9d4}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #289e9b;outline-offset:3px}
+[hidden]{display:none!important}
+button:disabled{opacity:.52;cursor:default}
+header{color:var(--cream);background:radial-gradient(ellipse at 38% 30%,#ac3546,#590c26 93%)}
+.wrap,main,footer{max-width:660px;margin:auto;padding:0 24px}
+nav,.flex,.row,.column{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{padding:18px 0 10px}
+.brand{font:600 22px/1.1 Georgia,serif;letter-spacing:-.7px;display:flex;align-items:center;gap:8px}
+.pick{border:1px solid #ffffff48;position:relative;font-size:14px;font-weight:600;border-radius:26px;padding:8px 14px;min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.pick select{appearance:none;position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.pick:focus-within{outline:2px solid white;outline-offset:2px}
+#pips{display:flex;gap:5px;margin:6px 0 20px}
+#pips i{flex:1;background:#ffffff37;height:3px;border-radius:3px}
+#pips .here{background:#ffdfad}
+#pips .done{background:#fff8}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.13;text-wrap:balance;letter-spacing:-.85px}
+h1{font-size:clamp(25px,5.2vw,35px);margin:7px 0}
+h2{font-size:clamp(23px,4.7vw,29px);margin:8px 0 12px}
+#meta{opacity:.91;font-size:14px}
+#stage{width:100%;height:clamp(125px,22vh,184px);display:block;margin:7px 0}
+#bar{height:3px;background:#ffffff1a}
+#progress{height:100%;width:0;background:#ffe8b6}
+main{padding-top:23px}
+p{margin:0 0 14px}
+#prompt{font-size:18px;line-height:1.47;letter-spacing:-.15px;text-wrap:pretty}
+.little{font-size:14px;color:var(--dusk)}
+.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:650;text-transform:uppercase;opacity:.97}
+.row{margin:9px 0 14px;align-items:stretch}
+.row>*{flex:1}
+.row .pace{flex:0 0 auto;padding:10px 14px;font-size:15px}
+.primary{color:white;background:var(--wine);min-height:52px;border-radius:30px}
+.primary:hover,.primary:active{background:#70132c}
+#listen{display:flex;align-items:center;justify-content:center;gap:10px}
+.play:before{content:'';border:7px solid transparent;border-left:11px solid currentColor;border-right:none}
+.play.stop:before{border:none;background:currentColor;width:12px;height:12px;border-radius:2px}
+#answers{display:grid;gap:8px}
+#answers button{text-align:left;color:var(--ink);background:#fffdfa;border:1px solid var(--edge);font-size:16px;font-weight:500;display:flex;align-items:center;min-height:52px;padding:12px 14px;gap:13px}
+#answers button:before{content:'';display:block;flex-shrink:0;width:14px;height:14px;border:1.4px solid #bba099;border-radius:50%}
+#answers button:hover{border-color:var(--wine)}
+#reply{color:var(--sea);font-size:14px;font-weight:650}
+#challenge,#review{margin-top:20px}
+#why,#tip,#lesson{color:#58434a;text-wrap:pretty}
+#clue{border-left:3px solid #be904b;padding-left:14px;margin:17px 0}
+#clue p{margin:5px 0}
+#tools{margin:16px 0}
+#voices{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+#voices button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;flex:auto;padding:8px 12px;border-radius:22px}
+#voices button i{border-radius:50%;width:8px;height:8px}
+#voices .on{background:#512736;color:white}
+#tools .row{flex-wrap:wrap;gap:7px}
+#tools .row button{min-width:110px;padding:8px;font-size:14px}
+#wires{border-top:1px solid var(--edge);margin-top:17px;padding-top:16px}
+#next{width:100%;margin:12px 0}
+@media(max-width:500px){#voices:has(button:nth-child(5)){display:grid;grid-template-columns:repeat(3,1fr)}#voices:has(button:nth-child(5)) button:first-child{grid-row:span 2}}footer{padding-top:20px;font-size:13px;color:var(--dusk);padding-bottom:32px}
+details{border-top:1px solid var(--edge);padding-top:14px}
+summary{cursor:pointer;font-weight:600;margin-bottom:12px}
+a{color:inherit;text-underline-offset:2px}
+#back{background:none;font-size:14px;min-height:40px;color:var(--dusk);padding:5px 0}
+#err{color:#a22d36;font-size:15px}
+#conduct{background:radial-gradient(ellipse at 48% 50%,#a73444,#520d27);position:fixed;inset:0;z-index:5;color:var(--cream);overscroll-behavior:none;overflow-y:auto}
+#conduct .wrap{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;height:100dvh;min-height:490px}
+#conduct button{font-size:14px;color:var(--cream);background:#ffffff24}
+#conduct b{font:600 22px Georgia,serif}
+#lesson{color:var(--cream);font-size:15px;margin:0}
+#pad{width:100%;min-height:180px;flex:1;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#instr{margin:0;text-align:center;font-size:14px}
+#conduct .row{margin:0}
+#conduct .row .light{color:var(--wine);background:var(--cream)}
+@media(max-width:500px){
+.wrap,main,footer{padding-left:19px;padding-right:19px}
+#prompt{font-size:17px}.brand{font-size:19px}.pick{padding:7px 12px}
+#pips{margin:5px 0 17px}nav{padding-top:13px}#stage{height:142px}
+#meta{font-size:13px}#tools .row button{min-width:87px}
+}
+</style>
+<header><div class="wrap"><nav><span class="brand"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><g transform="rotate(12 13 14)" stroke-linecap="round" stroke-width="4"><path d="M4 10v10" stroke="#ffd277"/><path d="M10 4v20" stroke="#ff9a78"/><path d="M16 8v14" stroke="#85dede"/><path d="M22 11v9" stroke="#fff9e6"/></g></svg>Hear Every Voice</span><label class="pick"><span id="place"></span>⌄<select id="jump" aria-label="Hörstück wählen"></select></label></nav>
+<div id="pips" aria-hidden="true"></div>
+<div class="eyebrow" id="tag"></div><h1 id="piece"></h1><div id="meta"></div>
+<canvas id="stage" role="img" aria-label="Die Stimmen werden nach deiner Antwort sichtbar"></canvas>
+</div><div id="bar"><div id="progress"></div></div></header>
+<main>
+<p id="prompt"></p>
+<div class="row"><button id="listen" class="primary play">Alle Stimmen hören</button><select class="pace" aria-label="Tempo" id="speed"><option value="1">100 %</option><option value=".8">80 %</option><option value=".65">65 %</option></select></div>
+<p class="little" id="note">Mit Kopfhörern oder Lautsprecher. Die Stimmen erscheinen nach deiner Antwort.</p><div id="err" role="alert"></div>
+<section id="challenge" hidden><h2 id="question"></h2><div id="answers"></div></section>
+<section id="review" hidden>
+<div id="reply" role="status"></div><h2 id="finding"></h2><p id="why"></p>
+<div id="tools">
+<div class="little">Stimme hervorheben · Alle anderen bleiben hörbar</div>
+<div id="voices"></div>
+<div class="row"><button id="spot">Ausschnitt</button><button id="hide" aria-pressed="false">Bild aus</button><button id="together">Conduct</button></div>
+</div>
+<div id="clue"><b id="task">Noch einmal mit geschlossenen Augen</b><p id="tip"></p></div>
+<button id="next" class="primary">Weiter</button>
+</section>
+<div class="flex"><button id="back">← Zurück</button><span class="little" id="length"></span></div>
+</main>
+<footer><details><summary>Die Idee und die Notenquellen</summary>
+<p>Folge einer einzelnen Stimme, während du wahrnimmst, was die anderen mit ihr machen. Höre die Musik zuerst als Ganzes. Wenn du eine Linie kurz hervorgehoben hast, wähle wieder „Alle“. Nach jeder Auflösung gibt es eine Übung mit zwei Fingern. Auf einem Rechner kannst du die Bewegungen frei in der Luft mitmachen.</p>
+<p>Die farbigen Noten zeigen relative Tonhöhe und Dauer auf einer gemeinsamen Zeitskala. Der helle Bereich markiert die besprochene Stelle. Nach dem Dirigieren zeigt das obere Diagramm die beiden Stimmen auf einer gemeinsamen Tonhöhenskala. Die gestrichelten Linien darunter zeigen die Handbewegungen. Bewegungen und Antworten bleiben flüchtig, es gibt keine Aufnahme und keine Übertragung.</p>
+<p>Johann Sebastian Bach. Historische Vorlagen für die gemeinfreien Werke sind die <a href="https://bachdatabase.com/source/1678">Inventionen und Sinfonien von 1723</a> (Staatsbibliothek zu Berlin, Mus.ms. Bach P 610), das <a href="https://blog.staatsbibliothek-berlin.de/de/wohltemperiert-ausgestellt-das-wohltemperierte-klavier-von-bach-in-der-praesentation-der-stabi-schatzkammer">Wohltemperierte Klavier I von 1722</a> und die <a href="https://commons.wikimedia.org/wiki/File:Breitkopf_1784.jpg">Breitkopf-Sammlung von 1784, Nr. 1</a>.</p>
+<p>Digitale Noten aus Hear Every Voice · Mutopia, CC0. BWV 779 Allen Garvin, BWV 787 Olivier Vermersch, BWV 269 Laurent Ducos, BWV 855 Davide Castellone, BWV 846 Andreas Scherer. Der Browser erzeugt den Klang lokal. Die Tempi und die Wahl der Ausschnitte sind für diese Hörstunde eingerichtet.</p>
+</details></footer>
+<section id="conduct" hidden role="dialog" aria-modal="true" aria-label="Conduct">
+<div class="wrap"><div class="flex"><b>Conduct</b><button id="close">Zurück zum Stück</button></div>
+<p id="lesson"></p><canvas id="pad" aria-label="Zwei Fingerfelder. Links die tiefere der beiden Stimmen, rechts die höhere."></canvas><p id="instr"></p>
+<div class="row"><button id="free" class="light">Frei mitdirigieren</button><button id="again">Neu ansetzen</button></div></div></section>
+<script>
+const music={"inv8":{"bar":144,"up":0,"end":4800,"bpm":88,"v":[[[24,24,65],[48,24,69],[72,24,65],[96,24,72],[120,24,65],[144,24,77],[168,12,76],[180,12,74],[192,12,72],[204,12,74],[216,12,72],[228,12,70],[240,12,69],[252,12,70],[264,12,69],[276,12,67],[288,24,65],[312,24,69],[336,24,72],[360,24,69],[384,24,77],[408,24,72],[432,12,81],[444,12,84],[456,12,82],[468,12,84],[480,12,81],[492,12,84],[504,12,82],[516,12,84],[528,12,81],[540,12,84],[552,12,82],[564,12,84],[576,12,77],[588,12,81],[600,12,79],[612,12,81],[624,12,77],[636,12,81],[648,12,79],[660,12,81],[672,12,77],[684,12,81],[696,12,79],[708,12,81],[720,12,74],[732,12,77],[744,12,76],[756,12,77],[768,12,74],[780,12,77],[792,12,76],[804,12,77],[816,12,74],[828,12,77],[840,12,76],[852,12,77],[864,24,71],[888,24,67],[912,24,74],[936,24,71],[960,24,77],[984,24,74],[1008,12,79],[1020,12,81],[1032,12,79],[1044,12,77],[1056,12,76],[1068,12,77],[1080,12,76],[1092,12,74],[1104,12,72],[1116,12,74],[1128,12,72],[1140,12,70],[1152,24,69],[1176,12,74],[1188,12,72],[1200,12,71],[1212,12,72],[1224,12,71],[1236,12,69],[1248,12,67],[1260,12,69],[1272,12,67],[1284,12,65],[1296,12,64],[1308,12,65],[1320,12,64],[1332,12,62],[1344,24,60],[1368,12,72],[1380,12,71],[1392,24,72],[1416,24,64],[1440,24,65],[1464,24,72],[1488,24,64],[1512,24,72],[1536,24,62],[1560,24,71],[1584,48,72],[1752,24,72],[1776,24,76],[1800,24,72],[1824,24,79],[1848,24,72],[1872,24,84],[1896,12,83],[1908,12,81],[1920,12,79],[1932,12,81],[1944,12,79],[1956,12,77],[1968,12,76],[1980,12,77],[1992,12,76],[2004,12,74],[2016,12,72],[2028,12,70],[2040,12,72],[2052,12,81],[2064,12,72],[2076,12,81],[2088,12,70],[2100,12,81],[2112,12,72],[2124,12,81],[2136,12,69],[2148,12,81],[2160,24,70],[2184,24,67],[2208,24,70],[2232,24,67],[2256,24,74],[2280,24,67],[2304,24,79],[2328,12,77],[2340,12,75],[2352,12,74],[2364,12,75],[2376,12,74],[2388,12,72],[2400,12,70],[2412,12,72],[2424,12,70],[2436,12,69],[2448,24,67],[2472,24,70],[2496,24,74],[2520,24,70],[2544,24,79],[2568,24,74],[2592,24,82],[2616,24,73],[2640,24,82],[2664,24,73],[2688,24,82],[2712,24,73],[2736,24,74],[2760,24,69],[2784,24,77],[2808,24,74],[2832,24,81],[2856,24,77],[2880,12,79],[2892,12,77],[2904,12,79],[2916,12,82],[2928,12,72],[2940,12,82],[2952,12,74],[2964,12,82],[2976,12,76],[2988,12,82],[3000,12,72],[3012,12,82],[3024,12,77],[3036,12,76],[3048,12,77],[3060,12,81],[3072,12,71],[3084,12,81],[3096,12,73],[3108,12,81],[3120,12,74],[3132,12,81],[3144,12,71],[3156,12,81],[3168,12,76],[3180,12,74],[3192,12,76],[3204,12,79],[3216,12,69],[3228,12,79],[3240,12,71],[3252,12,79],[3264,12,73],[3276,12,79],[3288,12,69],[3300,12,79],[3312,24,77],[3336,24,74],[3360,24,70],[3384,24,74],[3408,24,67],[3432,24,77],[3456,24,76],[3480,24,72],[3504,24,69],[3528,24,72],[3552,24,65],[3576,24,75],[3600,12,74],[3612,12,77],[3624,12,75],[3636,12,77],[3648,12,74],[3660,12,77],[3672,12,75],[3684,12,77],[3696,12,74],[3708,12,77],[3720,12,75],[3732,12,77],[3744,12,70],[3756,12,74],[3768,12,72],[3780,12,74],[3792,12,70],[3804,12,74],[3816,12,72],[3828,12,74],[3840,12,70],[3852,12,74],[3864,12,72],[3876,12,74],[3888,12,67],[3900,12,70],[3912,12,69],[3924,12,70],[3936,12,67],[3948,12,70],[3960,12,69],[3972,12,70],[3984,12,67],[3996,12,70],[4008,12,69],[4020,12,70],[4032,24,64],[4056,24,60],[4080,24,67],[4104,24,64],[4128,24,70],[4152,24,67],[4176,12,72],[4188,12,74],[4200,12,72],[4212,12,70],[4224,12,69],[4236,12,70],[4248,12,69],[4260,12,67],[4272,12,65],[4284,12,67],[4296,12,65],[4308,12,63],[4320,24,62],[4344,12,67],[4356,12,65],[4368,12,64],[4380,12,65],[4392,12,64],[4404,12,62],[4416,12,60],[4428,12,62],[4440,12,60],[4452,12,58],[4464,12,57],[4476,12,58],[4488,12,57],[4500,12,55],[4512,24,53],[4536,12,65],[4548,12,64],[4560,24,65],[4584,24,57],[4608,24,58],[4632,24,65],[4656,24,57],[4680,24,65],[4704,24,55],[4728,24,64],[4752,48,65]],[[168,24,53],[192,24,57],[216,24,53],[240,24,60],[264,24,53],[288,24,65],[312,12,64],[324,12,62],[336,12,60],[348,12,62],[360,12,60],[372,12,58],[384,12,57],[396,12,58],[408,12,57],[420,12,55],[432,24,53],[456,24,57],[480,24,60],[504,24,57],[528,24,65],[552,24,60],[576,12,69],[588,12,72],[600,12,70],[612,12,72],[624,12,69],[636,12,72],[648,12,70],[660,12,72],[672,12,69],[684,12,72],[696,12,70],[708,12,72],[720,12,65],[732,12,69],[744,12,67],[756,12,69],[768,12,65],[780,12,69],[792,12,67],[804,12,69],[816,12,65],[828,12,69],[840,12,67],[852,12,69],[864,12,62],[876,12,65],[888,12,64],[900,12,65],[912,12,62],[924,12,65],[936,12,64],[948,12,65],[960,12,62],[972,12,65],[984,12,64],[996,12,65],[1008,24,59],[1032,24,55],[1056,24,60],[1080,24,55],[1104,24,64],[1128,24,60],[1152,12,65],[1164,12,67],[1176,12,65],[1188,12,64],[1200,12,62],[1212,12,64],[1224,12,62],[1236,12,60],[1248,12,59],[1260,12,60],[1272,12,59],[1284,12,57],[1296,24,55],[1320,12,60],[1332,12,59],[1344,12,57],[1356,12,59],[1368,12,57],[1380,12,55],[1392,12,53],[1404,12,55],[1416,12,53],[1428,12,52],[1440,12,50],[1452,12,52],[1464,12,50],[1476,12,48],[1488,12,55],[1500,12,53],[1512,12,52],[1524,12,53],[1536,24,55],[1560,24,43],[1608,24,48],[1632,24,52],[1656,24,48],[1680,24,55],[1704,24,48],[1728,24,60],[1752,12,59],[1764,12,57],[1776,12,55],[1788,12,57],[1800,12,55],[1812,12,53],[1824,12,52],[1836,12,53],[1848,12,52],[1860,12,50],[1872,24,48],[1896,24,52],[1920,24,55],[1944,24,52],[1968,24,60],[1992,24,55],[2016,24,63],[2040,24,54],[2064,24,63],[2088,24,54],[2112,24,63],[2136,24,54],[2160,24,55],[2184,12,53],[2196,12,51],[2208,12,50],[2220,12,51],[2232,12,50],[2244,12,48],[2256,12,46],[2268,12,48],[2280,12,46],[2292,12,45],[2304,24,43],[2328,24,55],[2352,24,58],[2376,24,55],[2400,24,62],[2424,24,55],[2448,24,67],[2472,12,65],[2484,12,63],[2496,12,62],[2508,12,63],[2520,12,62],[2532,12,60],[2544,12,58],[2556,12,60],[2568,12,58],[2580,12,57],[2592,12,55],[2604,12,53],[2616,12,55],[2628,12,64],[2640,12,55],[2652,12,64],[2664,12,53],[2676,12,64],[2688,12,55],[2700,12,64],[2712,12,52],[2724,12,64],[2736,12,53],[2748,12,52],[2760,12,53],[2772,12,62],[2784,12,53],[2796,12,62],[2808,12,52],[2820,12,62],[2832,12,53],[2844,12,62],[2856,12,50],[2868,12,62],[2880,24,58],[2904,24,55],[2928,24,52],[2952,24,55],[2976,24,48],[3000,24,52],[3024,24,57],[3048,24,53],[3072,24,50],[3096,24,53],[3120,24,47],[3144,24,50],[3168,24,55],[3192,24,52],[3216,24,49],[3240,24,52],[3264,24,45],[3288,24,49],[3312,12,38],[3324,12,50],[3336,12,48],[3348,12,50],[3360,12,43],[3372,12,50],[3384,12,45],[3396,12,50],[3408,12,46],[3420,12,50],[3432,12,43],[3444,12,50],[3456,12,36],[3468,12,48],[3480,12,46],[3492,12,48],[3504,12,41],[3516,12,48],[3528,12,43],[3540,12,48],[3552,12,45],[3564,12,48],[3576,12,41],[3588,12,48],[3600,24,46],[3624,24,50],[3648,24,53],[3672,24,50],[3696,24,58],[3720,24,53],[3744,12,62],[3756,12,65],[3768,12,63],[3780,12,65],[3792,12,62],[3804,12,65],[3816,12,63],[3828,12,65],[3840,12,62],[3852,12,65],[3864,12,63],[3876,12,65],[3888,12,58],[3900,12,62],[3912,12,60],[3924,12,62],[3936,12,58],[3948,12,62],[3960,12,60],[3972,12,62],[3984,12,58],[3996,12,62],[4008,12,60],[4020,12,62],[4032,12,55],[4044,12,58],[4056,12,57],[4068,12,58],[4080,12,55],[4092,12,58],[4104,12,57],[4116,12,58],[4128,12,55],[4140,12,58],[4152,12,57],[4164,12,58],[4176,24,52],[4200,24,48],[4224,24,53],[4248,24,48],[4272,24,57],[4296,24,53],[4320,12,58],[4332,12,60],[4344,12,58],[4356,12,57],[4368,12,55],[4380,12,57],[4392,12,55],[4404,12,53],[4416,12,52],[4428,12,53],[4440,12,52],[4452,12,50],[4464,24,48],[4488,12,53],[4500,12,52],[4512,12,50],[4524,12,52],[4536,12,50],[4548,12,48],[4560,12,46],[4572,12,48],[4584,12,46],[4596,12,45],[4608,12,43],[4620,12,45],[4632,12,43],[4644,12,41],[4656,12,48],[4668,12,46],[4680,12,45],[4692,12,46],[4704,24,48],[4728,24,36],[4752,48,41]]]},"c269":{"bar":144,"up":48,"end":1056,"bpm":64,"v":[[[0,48,67],[48,96,67],[144,48,74],[192,72,71],[264,24,69],[288,48,67],[336,72,67],[408,24,69],[432,48,71],[480,96,69],[576,48,71],[624,96,74],[720,48,72],[768,48,71],[816,96,69],[912,96,67],[1008,48,71]],[[0,48,62],[48,48,62],[96,48,64],[144,48,62],[192,96,62],[288,48,59],[336,24,64],[360,24,62],[384,24,64],[408,24,66],[432,48,67],[480,96,66],[576,48,67],[624,48,62],[672,48,64],[720,48,66],[768,96,67],[864,48,66],[912,96,62],[1008,48,67]],[[0,48,59],[48,48,59],[96,24,60],[120,24,59],[144,48,57],[192,48,55],[240,48,54],[288,48,55],[336,24,60],[360,24,59],[384,48,60],[432,48,62],[480,96,62],[576,48,62],[624,48,57],[672,48,59],[720,48,60],[768,48,62],[816,48,64],[864,24,62],[888,24,60],[912,96,59],[1008,48,62]],[[0,48,43],[48,48,55],[96,48,52],[144,48,54],[192,48,55],[240,48,50],[288,48,52],[336,48,48],[384,24,47],[408,24,45],[432,48,43],[480,96,50],[576,48,43],[624,48,42],[672,48,43],[720,48,45],[768,48,47],[816,48,48],[864,48,50],[912,96,43],[1008,48,43]]]},"sin1":{"bar":192,"up":0,"end":768,"bpm":65,"v":[[[12,12,67],[24,12,69],[36,12,71],[48,12,72],[60,12,74],[72,12,76],[84,12,77],[96,12,79],[108,12,77],[120,12,79],[132,12,81],[144,12,77],[156,12,81],[168,12,79],[180,12,77],[192,144,76],[336,48,78],[384,24,79],[408,24,77],[432,48,76],[480,24,74],[504,12,76],[516,12,77],[528,72,74],[600,12,79],[612,12,77],[624,72,76],[696,24,76],[720,48,74]],[[204,12,60],[216,12,62],[228,12,64],[240,12,65],[252,12,67],[264,12,69],[276,12,71],[288,12,72],[300,12,71],[312,12,72],[324,12,74],[336,12,72],[348,12,76],[360,12,74],[372,12,72],[384,24,71],[408,48,74],[456,72,72],[528,96,71],[636,12,74],[648,12,72],[660,12,71],[672,72,69],[744,24,69]],[[0,48,48],[72,24,60],[96,24,59],[120,24,55],[144,24,57],[168,24,59],[192,48,60],[264,24,59],[288,24,57],[312,24,55],[336,24,57],[360,24,50],[384,12,43],[396,12,55],[408,12,57],[420,12,59],[432,12,60],[444,12,62],[456,12,64],[468,12,65],[480,12,67],[492,12,65],[504,12,67],[516,12,69],[528,12,65],[540,12,69],[552,12,67],[564,12,65],[576,12,64],[588,12,65],[600,12,64],[612,12,62],[624,12,60],[636,12,59],[648,12,57],[660,12,55],[672,12,53],[684,12,55],[696,12,53],[708,12,52],[720,12,53],[732,12,50],[744,12,52],[756,12,53]]]},"wtk10":{"bar":144,"up":0,"end":720,"bpm":76,"v":[[[0,12,64],[12,12,67],[24,12,71],[36,12,76],[48,12,75],[60,12,76],[72,12,74],[84,12,76],[96,12,73],[108,12,76],[120,12,72],[132,12,76],[144,12,71],[156,12,76],[168,12,75],[180,12,76],[192,12,70],[204,12,73],[216,12,67],[228,12,66],[240,12,67],[252,12,70],[264,12,66],[276,12,64],[288,24,62],[312,24,71],[348,12,78],[360,12,79],[372,12,78],[384,12,76],[396,12,74],[408,12,73],[420,12,76],[432,60,74],[492,12,73],[504,12,71],[516,12,70],[528,12,71],[540,12,73],[552,12,70],[564,12,71],[576,12,73],[588,12,66],[600,12,70],[612,12,73],[624,12,76],[636,12,70],[648,12,73],[660,12,76],[672,12,79],[684,12,78],[696,12,76],[708,12,79]],[[288,12,47],[300,12,50],[312,12,54],[324,12,59],[336,12,58],[348,12,59],[360,12,57],[372,12,59],[384,12,56],[396,12,59],[408,12,55],[420,12,59],[432,12,54],[444,12,59],[456,12,58],[468,12,59],[480,12,53],[492,12,56],[504,12,50],[516,12,49],[528,12,50],[540,12,53],[552,12,49],[564,12,47],[576,24,46],[600,24,54],[636,12,66],[648,12,67],[660,12,66],[672,12,64],[684,12,62],[696,12,61],[708,12,64]]]},"wtk1":{"bar":192,"up":0,"end":1536,"bpm":66,"v":[[[312,24,67],[336,24,69],[360,24,71],[384,36,72],[420,6,74],[426,6,72],[432,24,71],[456,24,76],[480,24,69],[504,36,74],[540,12,76],[552,12,74],[564,12,72],[576,12,71],[588,12,67],[600,12,69],[612,12,71],[624,12,72],[636,12,71],[648,12,72],[660,12,74],[672,12,76],[684,12,74],[696,12,76],[708,12,78],[720,24,79],[744,24,71],[768,24,72],[792,24,69],[816,12,74],[828,12,72],[840,12,71],[852,12,69],[864,36,67],[900,12,67],[912,12,65],[924,12,64],[936,12,65],[948,12,67],[960,12,69],[972,12,67],[984,12,69],[996,12,71],[1008,96,72],[1104,48,71],[1176,24,72],[1200,24,74],[1224,24,76],[1248,36,77],[1284,6,79],[1290,6,77],[1296,24,76],[1320,24,81],[1344,24,74],[1368,36,79],[1404,12,81],[1416,12,79],[1428,12,77],[1440,24,76],[1464,36,81],[1500,12,83],[1512,12,81],[1524,12,79]],[[24,24,60],[48,24,62],[72,24,64],[96,36,65],[132,6,67],[138,6,65],[144,24,64],[168,24,69],[192,24,62],[216,36,67],[252,12,69],[264,12,67],[276,12,65],[288,12,64],[300,12,65],[312,12,64],[324,12,62],[336,12,60],[348,12,62],[360,12,60],[372,12,59],[384,24,57],[408,24,66],[432,72,67],[504,12,66],[516,12,64],[528,24,66],[552,24,62],[576,24,67],[600,24,65],[624,24,64],[648,24,62],[672,24,60],[744,48,67],[792,12,65],[804,12,64],[816,60,65],[876,12,65],[888,24,64],[912,48,62],[960,24,60],[984,24,65],[1020,12,67],[1032,12,65],[1044,12,64],[1056,24,65],[1080,24,62],[1104,96,67]],[[600,24,55],[624,24,57],[648,24,59],[672,36,60],[708,6,62],[714,6,60],[720,24,59],[744,24,64],[768,24,57],[792,36,62],[828,12,64],[840,12,62],[852,12,60],[864,24,59],[888,48,60],[936,24,58],[960,24,57],[984,24,62],[1008,24,55],[1032,24,60],[1068,12,57],[1080,12,59],[1092,12,60],[1104,48,62],[1152,48,55],[1224,24,55],[1248,24,57],[1272,24,59],[1296,36,60],[1332,6,62],[1338,6,60],[1344,24,59],[1368,24,64],[1392,24,57],[1416,36,62],[1452,12,64],[1464,12,62],[1476,12,60],[1488,24,59],[1512,24,64]],[[888,24,48],[912,24,50],[936,24,52],[960,36,53],[996,6,55],[1002,6,53],[1008,24,52],[1032,24,57],[1056,24,50],[1080,36,55],[1116,12,57],[1128,12,55],[1140,12,53],[1152,12,52],[1164,12,53],[1176,12,52],[1188,12,50],[1200,12,48],[1212,12,50],[1224,12,48],[1236,12,47],[1248,24,45],[1272,24,50],[1296,24,57],[1320,24,54],[1344,12,55],[1356,12,57],[1368,12,58],[1380,12,55],[1392,24,49],[1416,24,50],[1440,48,57],[1488,48,52]]]}};
+// Fixed score times in 48ths of a quarter, as in the iPhone app.
+// One soft, articulated keyboard sound for all parts, on a common sample clock.
+const SR=32000,tables=new Map();
+function partials(m){
+ const f=440*2**((m-69)/12);
+ if(tables.has(m))return tables.get(m);
+ let tab=new Float32Array(4096);
+ const amps=[1,.41,.26,.119,.086,.073,.04,.029,.012,.014,.006];
+ for(let k=0;k<amps.length&&(k+1)*f<SR*.45;k++){
+  const h=k+1;
+  for(let i=0;i<4096;i++)tab[i]+=amps[k]*Math.sin(2*Math.PI*i*h/4096+0.29*k);
+ }
+ tables.set(m,tab);return tab
+}
+function stems(part,from,to,bpm){
+ let scale=SR*60/(bpm*48), end=Math.round((to-from)*scale), n=end+Math.floor(SR*.40);
+ return part.v.map((voice,v)=>{
+  let wave=new Float32Array(n);
+  for(const [s,d,m] of voice) {
+   if(s>=to||s+d<=from)continue;
+   const start=Math.round((Math.max(s,from)-from)*scale);
+   const length=Math.round((Math.min(s+d,to)-Math.max(s,from))*scale);
+   const hold=Math.round(length*(d<=12?.897:d<=24?.922:.959));
+   const tail=Math.min(Math.floor(SR*.22),Math.round(length*.54));
+   const tab=partials(m),hz=440*2**((m-69)/12),step=hz*4096/SR;
+   const amplitude=.191*(s%part.bar===part.up?1.06:s%48===0?1.015:.96)*Math.min(1.13,1.02-(m-62)*.005);
+   const attack=Math.min(.01*SR,hold/5),decay=Math.pow(0.5,1/(SR*.31));
+   let ring=1;
+   for(let j=0;j<hold+tail && start+j<n;j++){
+    const a=Math.min(1,j/attack),e=Math.min(1,(hold+tail-j)/tail);
+    wave[start+j]+=amplitude*a*(2-a)*e*e*(.47+.53*ring)*(tab[(j*step)&4095]+.15*tab[(j*step*1.0018+220)&4095]);
+    ring*=decay
+   }
+  }
+  for(const [lag,gain] of [[.031,.057],[.048,.042],[.083,.035],[.127,.022]]){
+    const shift=Math.round(lag*SR);for(let i=shift;i<n;i++)wave[i]+=gain*wave[i-shift]
+  }
+  for(let i=n-1200;i<n;i++)wave[i]*=(n-i)/1200;
+  return wave
+ })
+}
+function stereo(i,n,focus=-1,split=false){
+ const pan=(1-2*i/(n-1))*(split?.66:.09);
+ const g=(n==4?.71:n==3?.84:1)*(focus<0||focus===i?1:.27);
+ return [g*Math.sqrt(1-pan),g*Math.sqrt(1+pan)]
+}
+
+const inv="Invention Nr. 8 in F-Dur", duo=["Oberstimme","Bass"], satb=["Sopran","Alt","Tenor","Bass"];
+const scenes=[
+ {work:"inv8",name:inv,bwv:779,tag:"Das erste Hören",bars:"Anfang bis Takt 12",lo:0,hi:1607,focus:[0,432],from:0,to:432,voices:duo,hand:[1,0],
+  pre:"Lass die Hände ruhen. Hör die ganze erste Phrase. Merke dir die kleine springende Figur vom Anfang. Wann hörst du sie zum zweiten Mal?",
+  ask:"Was macht die Oberstimme, wenn der Bass die Sprünge übernimmt?",
+  answers:["Sie wartet auf den Bass.","Sie geht in einen schnellen Lauf über.","Sie springt zusammen mit dem Bass."],yes:1,
+  finding:"Unten die vertrauten Sprünge, oben ein neuer Lauf.",
+  why:"In Takt 2 hörst du unten die Sprünge vom Anfang. Oben läuft schon eine neue Linie abwärts. Einen Takt später erinnert sich der Bass auch an diesen Lauf. Das ist der Beginn eines Kanons.",
+  tip:"Summe den Lauf der Oberstimme leise mit. Hörst du gleichzeitig die Sprünge im Bass?",
+  guide:"Zeige rechts die Sprünge und dann den fallenden Lauf als einen Bogen. Links beginnt dieselbe Bewegung einen Takt später."},
+ {work:"inv8",name:inv,bwv:779,tag:"Zwei Hände",bars:"Takte 2–3",lo:144,hi:432,from:144,to:432,focus:[264,360],voices:duo,hand:[1,0],
+  pre:"Hör besonders auf den Augenblick, in dem sich die beiden Stimmen berühren. Lass die rechte Hand oben und die linke unten mitgehen.",
+  ask:"Was geschieht direkt nach der Begegnung?",
+  answers:["Die Stimmen entfernen sich voneinander.","Beide sinken zusammen.","Die untere Stimme verstummt."],yes:0,
+  finding:"Ein Ton gehört für einen Moment beiden.",
+  why:"Auf der Eins von Takt 3 spielen beide dasselbe F. Für die Oberstimme ist es das Ziel ihres Laufs, für den Bass der Gipfel seiner Sprünge. Gleich darauf geht es oben aufwärts und unten abwärts.",
+  tip:"Hör beide Linien noch einmal ohne Bild. Kannst du den gemeinsamen Ton schon erwarten, bevor er erklingt?",
+  guide:"Beginne rechts hoch und links tief. Lass beide Finger beim gemeinsamen F auf derselben Höhe ankommen. Öffne sie wieder, wenn die Stimmen auseinandergehen."},
+ {work:"inv8",name:inv,bwv:779,tag:"Eine neue Stelle",bars:"Takte 12–14",lo:1584,hi:2016,from:1584,to:2016,focus:[1608,1896],voices:duo,hand:[1,0],
+  pre:"Die Anfangsfigur kommt in einer neuen Tonart wieder. Hör zuerst ohne Hilfe. Welche Stimme macht diesmal den Anfang mit den Sprüngen?",
+  ask:"Wer gibt den Gedanken an wen weiter?",
+  answers:["Die obere Stimme an den Bass.","Beide beginnen die Sprünge gemeinsam.","Der Bass an die obere Stimme."],yes:2,
+  finding:"Diesmal gibt der Bass den Einsatz.",
+  why:"Oben klingt zunächst noch das C des vorigen Abschlusses. Die vertraute Figur beginnt unten in Takt 12. Erst in Takt 13 antwortet die Oberstimme. Die Aufgabe der beiden Stimmen hat sich vertauscht.",
+  tip:"Bleib beim Bass. Sobald oben die Sprünge einsetzen, hör unten die schnelle Fortsetzung. Dann höre die Passage als Ganzes.",
+  guide:"Führe links die Sprünge und den anschließenden Lauf. Lass rechts den ersten Ton ausklingen und setze später mit den Sprüngen ein."},
+ {work:"c269",name:"Aus meines Herzens Grunde",bwv:269,tag:"Spannung im Choral",bars:"Takte 5–7",lo:624,hi:1056,from:624,to:912,focus:[720,816],voices:satb,hand:[1,0],
+  pre:"Vier Stimmen. Folge den beiden höchsten. Der Sopran hält zunächst einen Ton und sinkt dann stufenweise. Was hörst du direkt darunter?",
+  ask:"In welche Richtung geht der Alt, während der Sopran vom C zum H sinkt?",
+  answers:["Er sinkt mit ihm.","Er steigt zum G.","Er bleibt liegen."],yes:1,
+  finding:"Zwei kleine Schritte verändern den ganzen Klang.",
+  why:"Am Übergang zu Takt 6 fällt der Sopran von C nach H. Gleichzeitig steigt der Alt von Fis nach G. Hör zuerst den Reibungsklang dieser beiden Stimmen und dann die Entspannung im ganzen Satz.",
+  tip:"Summe den Alt auf einem Vokal. Hör dabei auf den Sopran. Dann lass das Summen weg und spüre nach, wann sich der Klang entspannt.",
+  guide:"Links führst du den Alt, rechts den Sopran. Die Finger kommen einander am Taktstrich näher. Hör weiter auf Bass und Tenor, die den Klang mitverändern."},
+ {work:"sin1",name:"Sinfonia Nr. 1 in C-Dur",bwv:787,tag:"Die mittlere Stimme",bars:"Takte 1–3",lo:0,hi:576,from:0,to:576,focus:[192,384],voices:["Oben","Mitte","Bass"],hand:[1,0],
+  pre:"Achte auf den schnellen Aufstieg am Anfang. In Takt 2 singt ihn die Mitte. Bleib mit einem Teil deiner Aufmerksamkeit bei der Stimme, die ihn gerade abgegeben hat.",
+  ask:"Was hörst du jetzt ganz oben?",
+  answers:["Eine lange gehaltene Note.","Den gleichen schnellen Aufstieg.","Eine Pause über den ganzen Takt."],yes:0,
+  finding:"Auch ein langer Ton ist eine Stimme.",
+  why:"Im zweiten Takt hält die Oberstimme ein E über drei Schläge. Darunter steigt die Mitte auf. Im dritten Takt kommt die Figur im Bass wieder. Versuche, den gehaltenen Ton durch das bewegte Innere hindurch zu hören.",
+  tip:"Hebe die Mitte einmal hervor. Nimm die Hilfe zurück. Summe das lange E so leise wie möglich und höre, wann der Bass die Idee übernimmt.",
+  guide:"Rechts bleibt die Oberstimme im zweiten Takt fast still. Links zeichnet die Mitte den Aufstieg. Lass beide Finger bei ihren Stimmen, wenn der Bass die Figur übernimmt."},
+ {work:"wtk10",name:"Fuge in e-Moll",bwv:855,tag:"Die Gegenstimme",bars:"Wohltemperiertes Klavier I · Takte 1–4",lo:0,hi:576,from:144,to:576,focus:[288,384],voices:duo,hand:[1,0],
+  pre:"Die Oberstimme stellt das Thema vor. Erkenne seinen Eintritt unten und bleibe zugleich bei der oberen Stimme. Wie verändert sich dort der Rhythmus?",
+  ask:"Was macht die Oberstimme zu Beginn des Basseinsatzes?",
+  answers:["Sie hält durchgehend denselben Ton.","Sie verdoppelt das Thema im gleichen Rhythmus.","Sie spielt zwei längere Töne und lässt kurz Luft."],yes:2,
+  finding:"Über dem schnellen Einsatz entsteht Platz.",
+  why:"In Takt 3 läuft unten das Thema an. Oben kommen zwei Achtel, dann eine kleine Pause und erst danach wieder schnelle Töne. Hör, wie die Bassstimme durch die kurze Lücke hindurchklingt.",
+  tip:"Gib mit der linken Hand den Beginn des Themas an. Singe die beiden längeren Töne der Oberstimme innerlich mit. Nimm auch die Pause wahr.",
+  guide:"Lass den linken Finger bis zum Basseinsatz ruhen. Gib oben mit rechts die beiden längeren Töne und die kleine Unterbrechung an."},
+ {work:"wtk1",name:"Fuge in C-Dur",bwv:846,tag:"Das ganze Geflecht",bars:"Wohltemperiertes Klavier I · Takte 1–6",lo:0,hi:1152,from:576,to:1152,focus:[576,768],voices:satb,hand:[2,1],
+  pre:"Der Alt beginnt allein. Bleib bei ihm, auch wenn der Sopran einsetzt. Hör dann, wo das Thema zum dritten Mal beginnt.",
+  ask:"Was tut der Alt zu Beginn des dritten Themeneinsatzes im Tenor?",
+  answers:["Er steigt mit dem Thema auf.","Er geht schrittweise abwärts.","Er schweigt."],yes:1,
+  finding:"Im Inneren gehen zwei Wege auseinander.",
+  why:"Zu Beginn von Takt 4 sinkt der Alt von G über F, E und D zum C. Darunter steigt das Thema im Tenor auf. Der Sopran spielt weiter, später kommt der Bass hinzu. Höre die Gegenbewegung inmitten der anderen Stimmen.",
+  tip:"Gehe mit dem Alt durch alle sechs Takte. Sobald der Tenor einsetzt, singe innerlich den Alt weiter. Wo spürst du die Bewegung des ganzen Satzes?",
+  guide:"Rechts führst du den Alt, links den Tenor. Höre zuerst auf ihre Gegenbewegung. Halte den Alt im Ohr, wenn der Bass eintritt."},
+ {work:"inv8",name:inv,bwv:779,tag:"Zurück zum Ganzen",bars:"Die vollständige Invention",lo:0,hi:4800,from:0,to:4800,focus:[],voices:duo,hand:[1,0],last:true,
+  pre:"Lass das Telefon liegen. Hör die Invention jetzt ganz. Nimm eine Stimme mit und lass dich davon überraschen, was dir die andere über sie erzählt.",
+  finding:"Was hörst du jetzt, das vorher verborgen war?",
+  why:"Vielleicht die Stelle, an der zwei Linien zu einem einzigen Ton werden. Vielleicht den Moment, in dem der Bass von sich aus beginnt. Hör noch einmal und wechsle dabei die Stimme.",
+  tip:"Beim nächsten Hören kannst du die Frage zu einem anderen Stück mitnehmen. Was macht die erste Stimme, wenn die zweite ihren Gedanken aufgreift?"}
+];
+
+const $=s=>document.getElementById(s);
+const hue=['#ffda82','#ff977d','#b3abba','#77e5dd'],ink=['#96621f','#a4442b','#66577d','#08737b'];
+const col=(i,list=hue)=>list[scene.voices.length===4?i:scene.voices.length===3?[0,1,3][i]:i*3];
+let i=0,scene,part,ctx,job=null,token=0,frame=0,focus=-1,hidden=false,solved=false,heard=false;
+let boards=false,traces=[],hands=new Map(),mode='idle',lastTick=-1,origin=0,finish=0;
+const point=()=>job?Math.max(job.a,Math.min(job.b,job.a+(ctx.currentTime-job.start)*job.rate)):lastTick;
+function surface(id){
+ const canvas=$(id),area=canvas.getBoundingClientRect(),R=Math.min(3,window.devicePixelRatio||1);
+ const w=area.width,h=area.height;
+ if(canvas.width!==Math.round(w*R)||canvas.height!==Math.round(h*R)){canvas.width=Math.round(w*R);canvas.height=Math.round(h*R)}
+ const g=canvas.getContext('2d');g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,w,h);return [g,w,h];
+}
+function path(g,points,color,width=1,dash=[]){
+ g.beginPath();points.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));
+ g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';g.setLineDash(dash);g.stroke();g.setLineDash([])
+}
+function dot(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+function label(g,x,y,t,color='#fff2dc',sz=12){
+ g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.font='550 '+sz+'px -apple-system,system-ui,sans-serif';g.fillText(t,x,y)
+}
+function draw(){
+ if(boards){board();return}
+ let [g,w,h]=surface('stage'),tick=point();
+ const neutral=!solved||hidden||scene.last;
+ if(neutral){
+  for(let n=0;n<3;n++)for(let j=0;j<18;j++){
+    const pts=[];let k=j/17;
+    for(let x=0;x<=w+3;x+=3){
+     const u=x/w,y=h*(.51+.225*Math.sin((u*1.36+k*.13)*2*Math.PI+n*2.35)+.094*Math.cos(u*11+3.1*k+n*1.4)+.065*(k-.5));
+     pts.push([x,y])
+    }
+    path(g,pts,hue[[0,3,1][n]]+(j===0||j===17?'ba':'31'),j===0||j===17?1.12:.7)
+  }
+  if(job) {
+    const x=(tick-job.a)/(job.b-job.a)*w;
+    for(let y=19;y<h-5;y+=5)dot(g,x,y,1,'#fff6dc91')
+  }
+ }else{
+   const a=job?job.a:origin,b=job?job.b:finish;
+   const q=part.v.map(line=>line.filter(([t,d])=>t+d>a&&t<b)),all=q.flat().map(n=>n[2]);
+   const mn=Math.min(...all),mx=Math.max(...all);
+   const X=t=>9+(t-a)*(w-18)/(b-a),Y=m=>h-13-(m-mn)*(h-45)/Math.max(1,mx-mn);
+   if(scene.focus.length){
+     const [a1,b1]=scene.focus;g.fillStyle='#ffedcd12';g.fillRect(X(a1),19,X(b1)-X(a1),h-22)
+   }
+   for(let j=0;j<34;j++){
+     let t=j?part.bar*j+part.up:0;if(t<a||t>=b)continue;
+     path(g,[[X(t),23],[X(t),h-4]],'#fff4dc38');label(g,X(t)+5,10,''+(j+1),'#ffe9cf',11)
+   }
+   q.forEach((v,n)=>{
+    g.globalAlpha=focus<0||focus===n?1:.34;
+    let prev=null;
+    for(const [t,d,m] of v){
+     const x1=X(Math.max(t,a)),x2=X(Math.min(b,t+d)),y=Y(m);
+     if(prev&&prev[2]===t)path(g,[[prev[0]-1,prev[1]],[x1+1,y]],col(n)+'a0',1.25);
+     path(g,[[x1+.5,y],[Math.max(x1+1,x2-1.6),y]],col(n),3.7);
+     if(job&&tick>=t&&tick<t+d)dot(g,X(tick),y,4.2,'#fffaf1');
+     prev=[x2,y,t+d]
+    }
+   });
+   g.globalAlpha=1;
+   if(job)path(g,[[X(tick),17],[X(tick),h]],'#fff9dee0',1.5)
+ }
+ $('progress').style.width=(job?100*(tick-job.a)/(job.b-job.a):0)+'%';
+}
+function limits(spot){
+ return spot?[scene.from,scene.to]:[scene.lo,scene.hi]
+}
+function halt(){
+ token++;cancelAnimationFrame(frame);
+ if(job){
+  for(const node of job.nodes)try{node.stop();node.disconnect()}catch(e){}
+  job.join.disconnect();job=null
+ }
+ lastTick=-1;ui()
+}
+function ui(){
+ $('listen').textContent=job?'Stopp':(heard?'Alles noch einmal':'Alle Stimmen hören');
+ $('listen').classList.toggle('stop',!!job);$('speed').disabled=!!job;
+ $('spot').textContent=job?.spot?'Stopp':'Ausschnitt';
+ $('hide').textContent=hidden?'Bild an':'Bild aus';$('hide').setAttribute('aria-pressed',hidden);
+ $('free').textContent=job?'Stopp':(mode==='done'?'Noch einmal hören':'Frei mitdirigieren');
+ $('note').hidden=solved||heard;
+ $('note').textContent=scene.last?'Ohne Fragen und ohne Hinweise.':'Höre bis zum Schluss. Erst nach deiner Antwort siehst du die Stimmen.';
+ $('challenge').hidden=!heard||solved;$('review').hidden=!solved;
+ $('prompt').hidden=solved&&!scene.last;
+ $('tools').hidden=!!scene.last;
+ $('stage').setAttribute('aria-label',solved&&!hidden&&!scene.last?'Verlauf der Stimmen auf einer gemeinsamen Tonhöhenskala':'Geschwungene Zierlinien ohne Hinweis auf die Melodie');
+ for(let b of $('voices').children){b.classList.toggle('on',+b.dataset.n===focus);b.setAttribute('aria-pressed',+b.dataset.n===focus)}
+ draw();
+}
+function mix(){
+ if(!job)return;
+ job.gains.forEach((pair,n)=>{
+  const levels=stereo(n,part.v.length,boards?-1:focus,false);
+  pair.forEach((gain,j)=>gain.gain.setTargetAtTime(levels[j],ctx.currentTime,.018))
+ })
+}
+function unlock(){
+ ctx ||= new (window.AudioContext||window.webkitAudioContext)();
+ return ctx.resume()
+}
+async function play(spot=false,delay=.085){
+ halt();const me=token;
+ try{
+  await unlock();if(me!==token)return;
+  $('err').textContent='';
+  const [a,b]=limits(spot),bpm=part.bpm*Number($('speed').value);
+  origin=a;finish=b;
+  const waves=stems(part,a,b,bpm),nodes=[],gains=[];
+  const join=ctx.createChannelMerger(2);join.connect(ctx.destination);
+  waves.forEach((wave,n)=>{
+   const data=ctx.createBuffer(1,wave.length,SR);data.copyToChannel(wave,0);
+   const source=ctx.createBufferSource();source.buffer=data;
+   let pair=stereo(n,waves.length,boards?-1:focus).map((current,c)=>{
+     const gain=ctx.createGain();gain.gain.value=current;source.connect(gain);gain.connect(join,0,c);return gain
+   });nodes.push(source);gains.push(pair)
+  });
+  const start=ctx.currentTime+delay;
+  job={a,b,rate:bpm*.8,start,nodes,gains,spot,join};
+  nodes[0].onended=()=>{
+    join.disconnect();if(me!==token)return;
+    cancelAnimationFrame(frame);job=null;lastTick=-1;
+    if(boards){
+     mode='done';hands.clear();
+     $('instr').textContent=traces.some(v=>v.length)?'Oben siehst du die Musik, unten deine Bewegungen. Wo kommen die Stimmen einander am nächsten?':'Hier siehst du beide Verläufe. Höre noch einmal mit geschlossenen Augen.'
+    }else{heard=true;if(scene.last) solved=true}
+    ui()
+  };
+  nodes.forEach(source=>source.start(start));ui();
+  function animate(){if(!job||me!==token)return;draw();frame=requestAnimationFrame(animate)}animate()
+ }catch(err){
+  halt();$('err').textContent="Öffne die Datei in einem Browser mit Tonausgabe.";
+  if(boards){$('instr').textContent=$('err').textContent;mode='idle';hands.clear()}
+ }
+}
+function enter(n){
+ if(scene)halt();i=n;scene=scenes[n];part=music[scene.work];solved=heard=hidden=false;focus=-1;origin=scene.lo;finish=scene.hi;
+ $('jump').value=n;$('place').textContent=(n+1)+' / '+scenes.length;
+ $('pips').innerHTML=scenes.map((_,j)=>'<i class="'+(j===i?'here':j<i?'done':'')+'"></i>').join('');
+ $('tag').textContent=scene.tag;$('piece').textContent=scene.name;$('meta').textContent='BWV '+scene.bwv+'  ·  '+scene.bars;
+ $('prompt').textContent=scene.pre;$('question').textContent=scene.ask||'';
+ $('finding').textContent=scene.finding;$('why').textContent=scene.why;$('tip').textContent=scene.tip;
+ $('reply').textContent='';$('back').style.visibility=i?'visible':'hidden';
+ $('next').textContent=scene.last?'Noch einmal von vorn':(n===6?'Die ganze Invention hören  →':'Weiter  →');
+ $('task').textContent=scene.last?'Zum Mitnehmen':'Noch einmal mit geschlossenen Augen';
+ $('answers').replaceChildren();$('voices').replaceChildren();
+ (scene.answers||[]).forEach((a,j)=>{
+   const btn=document.createElement('button');btn.textContent=a;
+   btn.onclick=()=>{halt();solved=true;$('reply').textContent=j===scene.yes?'Genau gehört.':'Hör noch einmal auf diese Stelle.';ui();window.scrollTo(0,0)};
+   $('answers').append(btn)
+ });
+ ['Alle',...scene.voices].forEach((name,j)=>{
+  const btn=document.createElement('button');btn.dataset.n=j-1;btn.textContent=name;
+  if(j){let el=document.createElement('i');el.style.backgroundColor=col(j-1,ink);btn.prepend(el)}
+  btn.onclick=()=>{focus=j-1;if(job){mix();ui()}else play(true)};
+  $('voices').append(btn)
+ });
+ $('err').textContent='';duration();ui();scrollTo(0,0)
+}
+function duration(){$('length').textContent=Math.round((scene.hi-scene.lo)/(.8*part.bpm*Number($('speed').value)))+' Sek. bei diesem Tempo'}
+function board(){
+ const [g,w,h]=surface('pad'),tick=point();
+ const from=scene.from,to=scene.to;
+ const pad=w/2-5;
+ if(mode==='done'){
+   const X=t=>9+(t-from)/(to-from)*(w-18), two=scene.hand.map(n=>part.v[n].filter(([s,d])=>s<to&&s+d>from));
+   const pitches=two.flat().map(n=>n[2]),lo=Math.min(...pitches),hi=Math.max(...pitches);
+   const traced=traces.some(v=>v.length>1),base=traced?h*.48:h*.94;
+   const Y=m=>base-14-(m-lo)*(base-54)/Math.max(1,hi-lo);
+   for(let b=from;b<to;b+=part.bar){
+     path(g,[[X(b),34],[X(b),h-5]],'#fff2d52b');label(g,X(b)+6,37,''+(1+Math.floor((b-part.up)/part.bar)),'#ffe9cf',11)
+   }
+   label(g,w/2,19,'Bachs Stimmen');
+   if(traced)label(g,w/2,h*.54,'Deine Bewegungen');
+   if(i===1){
+     let x=X(288);path(g,[[x,36],[x,h-6]],'#fff6deab',1.4,[4,4]);
+     dot(g,x,Y(65),11,'#ffffff2e');g.strokeStyle='#fff9da';g.lineWidth=1.5;g.stroke();
+     label(g,x+22,Y(65)-22,'F','#fff9de',16)
+   }
+   for(let lane=0;lane<2;lane++){
+    const n=scene.hand[lane],V=two[lane];let prev=null;
+    for(let [t,d,midi] of V){
+       const x=X(Math.max(t,from));let y=Y(midi),end=X(Math.min(t+d,to));
+       if(prev&&prev[2]===t)path(g,[[x-2,prev[1]],[x+1,y]],col(n)+'a5',1.5);
+       if(i===1&&t===288)y+=lane?-1.8:1.8;
+       path(g,[[x,y],[Math.max(x+.7,end-2),y]],col(n),3.7);
+       prev=[end,y,t+d]
+    }
+    if(traces[lane].length>1)path(g,traces[lane].map(([t,y])=>[X(t),h*(.60+y*.37)]),col(n),2.6,[5,3]);
+   }
+   return
+ }
+ for(let lane=0;lane<2;lane++){
+  const n=scene.hand[lane],tone=col(n),x=lane*(5+w/2),mid=x+pad*.5;
+  g.fillStyle='#31071948';g.strokeStyle=tone+'80';g.lineWidth=1;g.beginPath();g.roundRect(x+1,2,pad-2,h-4,24);g.fill();g.stroke();
+  label(g,mid,25,(lane?'R · ':'L · ')+scene.voices[n],tone,pad<159?13:15);
+  for(let k=1;k<=5;k++)path(g,[[x+14,h*k/6],[x+pad-14,h*k/6]],tone+'44',1,[2,6]);
+  const finger=Array.from(hands.values()).find(f=>f.lane===lane),y=finger?finger.y:(i===1?(lane?.23:.77):.5);
+  if(job&&finger&&ctx.currentTime>=job.start)traces[lane].push([tick,y]);
+  const Y=Math.min(h-32,Math.max(37,h*y));
+  dot(g,mid,Y,36,tone+'25');dot(g,mid,Y,25,finger?tone:tone+'2d');g.strokeStyle=tone;g.lineWidth=2;g.stroke();
+  if(!finger)label(g,mid,Y,lane?'R':'L',tone,16)
+ }
+ if(job && ctx.currentTime<job.start)$('instr').textContent='Hände ruhig halten …';
+ else if(job)$('instr').textContent='Takt '+(1+Math.floor((tick-part.up)/part.bar))+'  ·  Folge den großen Bögen.'
+}
+function resetBoard(){
+ halt();mode='idle';hands.clear();traces=[[],[]];$('instr').textContent='Für den Touchscreen beide Kreise berühren. Am Rechner kannst du frei mit den Händen mitgehen.';board()
+}
+$('pad').onpointerdown=ev=>{
+ if(mode!=='idle')return;
+ ev.preventDefault();const p=$('pad').getBoundingClientRect(),lane=ev.clientX-p.left<p.width/2?0:1;
+ if(Array.from(hands.values()).some(f=>f.lane===lane))return;
+ unlock().catch(()=>{});$('pad').setPointerCapture(ev.pointerId);
+ hands.set(ev.pointerId,{lane,y:(ev.clientY-p.top)/p.height});
+ if(hands.size===2){mode='track';play(true,.78)}else $('instr').textContent='Jetzt den zweiten Finger auflegen.';board()
+};
+$('pad').onpointermove=ev=>{
+ const f=hands.get(ev.pointerId);if(!f)return;
+ const p=$('pad').getBoundingClientRect();f.y=Math.max(0,Math.min(1,(ev.clientY-p.top)/p.height));if(!job)board()
+};
+$('pad').onpointerup=$('pad').onpointercancel=$('pad').onlostpointercapture=ev=>{
+ if(!hands.delete(ev.pointerId))return;
+ if(mode==='track'&&job&&point()>=scene.to-5)return;
+ if(mode==='track'){resetBoard();$('instr').textContent='Beide Finger lösen und neu ansetzen.'}
+ else if(mode==='idle'&&!hands.size)resetBoard()
+};
+$('together').onclick=()=>{
+ halt();boards=true;$('conduct').hidden=false;document.body.style.overflow='hidden';$('lesson').textContent=scene.guide;
+ $('close').focus();resetBoard()
+};
+$('close').onclick=()=>{
+ halt();boards=false;hands.clear();$('conduct').hidden=true;document.body.style.overflow='';
+ focus=-1;ui();$('together').focus()
+};
+$('free').onclick=()=>{
+ if(job){resetBoard();return}
+ resetBoard();mode='free';play(true,.43)
+};
+$('again').onclick=resetBoard;
+$('listen').onclick=()=>{if(job){halt();return}focus=-1;play()};
+$('spot').onclick=()=>{if(job?.spot)halt();else play(true)};
+$('hide').onclick=()=>{hidden=!hidden;ui()};
+$('back').onclick=()=>enter(Math.max(0,i-1));
+$('next').onclick=()=>enter((i+1)%scenes.length);
+$('speed').onchange=duration;
+$('jump').onchange=e=>enter(Number(e.target.value));
+scenes.forEach((s,j)=>$('jump').append(new Option((j+1)+' · '+s.tag,j)));
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&boards)$('close').click()});
+window.addEventListener('resize',draw);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(boards)resetBoard();else halt()}});
+enter(0);
+
+</script>
+</html>

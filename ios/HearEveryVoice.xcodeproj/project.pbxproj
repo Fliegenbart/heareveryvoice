@@ -1,0 +1,738 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00B6A3BF889995252C4A85D4 /* Library.json in Resources */ = {isa = PBXBuildFile; fileRef = 5A32E321F5C45A6F0303E7D4 /* Library.json */; };
+		036C2DBB7BDE6BF81244F036 /* BachTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86F6DBB1499EFAC066B335FF /* BachTests.swift */; };
+		048485E6B64F7FFAC29EACBA /* BachRouting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77153249F964F5745F13150A /* BachRouting.swift */; };
+		091D4F3266E5334B3730CA58 /* BachSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A12424CB1423D9525CACFB /* BachSession.swift */; };
+		0B364F886F135825DDD15C51 /* BachCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = B81096ACCAE1097A5A01CE20 /* BachCoach.swift */; };
+		0EC23FD48EC25741E7D9CC85 /* Exams.json in Resources */ = {isa = PBXBuildFile; fileRef = 44A4C306586A355EDEA593F1 /* Exams.json */; };
+		1711FC9AED3A225801AF90EE /* Bravura-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = FB7D4DB8DCA042D672C84782 /* Bravura-OFL.txt */; };
+		1B0B6C2337AB6F545C84630C /* ListeningPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F59818DD1CA4594F479ED3 /* ListeningPlayer.swift */; };
+		1C5D243BC95AB9EB50FB5FF7 /* TrioReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FBF1826A8E71FB4A6AB0B65 /* TrioReview.swift */; };
+		23C424676F6FD0AACEBF71C6 /* Rehearsal.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6A4252E40B355FBD7DFC8E0 /* Rehearsal.swift */; };
+		260D6A9A2293454FE75AEBE2 /* Ensemble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD865085B9071FEC9B52D7A /* Ensemble.swift */; };
+		2A044AC13C26920B6BD60F9B /* ListeningViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A66549FE70A2553152401EE2 /* ListeningViews.swift */; };
+		2E1EE3D35AE9890F99A4916F /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E3D5863AAFDCC1323F153CA /* App.swift */; };
+		32FDFD59E78C5622026E69A2 /* ExamAnswers.swift in Sources */ = {isa = PBXBuildFile; fileRef = B783C6F9BC6FE4E18F4BC6A7 /* ExamAnswers.swift */; };
+		3397B5F16C73F528CCE1681B /* BachCourse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFB123D11166E2692494C88 /* BachCourse.swift */; };
+		3B18F2ACA1FAA743047878AB /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F79B8C7C0EA660C010BFA12 /* Sound.swift */; };
+		4B9FCADCD6F9C98E22FD2929 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9778F4C1441421A05515E43A /* Assets.xcassets */; };
+		4C1C0ECD6A98DABB4D975B71 /* StudioReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A239F6891F706B9DE4A432D1 /* StudioReview.swift */; };
+		4E4319A21A688D52C305DE6B /* StudioScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048D141FE9F34AA1BDA0B866 /* StudioScreen.swift */; };
+		4F01A5ADBEB09F2C6D460BB8 /* StaffView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5317183E70CD1F2C15AEDC1C /* StaffView.swift */; };
+		5050EE4E4E767FFC55216C6B /* BWV847.json in Resources */ = {isa = PBXBuildFile; fileRef = 7359F7254690F6C135336708 /* BWV847.json */; };
+		52042F5E94D8A986BE7CC401 /* LongNotes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92ADC26904038143BE3BC23 /* LongNotes.swift */; };
+		54EBB54F51AC8E50649DB9AA /* ExamProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5276DB70233A76AF85E625BE /* ExamProfile.swift */; };
+		573173E9128525E4A431506B /* TrioScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DAB66CB52EF21ABB9F127D0 /* TrioScore.swift */; };
+		5823A25EC5F4924AFC6FC8BE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 039D2A67555B324D400B6F69 /* Foundation.framework */; };
+		5FAE549E7BA480A4E20A375E /* ExamTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F76CD818271394351F68E /* ExamTests.swift */; };
+		604618DE76945CB8BC107C41 /* BachRoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26016BD56D8AF37264A6B465 /* BachRoom.swift */; };
+		656B4D7104447E00C4469893 /* PracticeRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC273A90F8CDEE57E3E0DFA /* PracticeRecord.swift */; };
+		65B410FDAA9BAACAEE66D8DB /* BachFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00FFC70D2D0B7C6DB47B492 /* BachFeedback.swift */; };
+		65E453667435A80C1C931DB5 /* BachBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FF6849D65065AC5016B3CD9 /* BachBoard.swift */; };
+		677F907C70D2B4B4193C6D7A /* LessonScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB028CEE1D749B24EDCE581E /* LessonScreen.swift */; };
+		6A991B153EA8B182A6AD45E0 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E8632F055D69892FB14ECAF /* Design.swift */; };
+		7252158644F426E681311C80 /* BachHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E8324F5B04EF0CFCC61A0B0 /* BachHome.swift */; };
+		79891A3CE1A0260BB2E481BE /* pitch.js in Resources */ = {isa = PBXBuildFile; fileRef = 62165BA4795932AA7C77387E /* pitch.js */; };
+		7B13477A96091A49A2083520 /* EnsembleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A854B1E89A0D58FCB32AC588 /* EnsembleTests.swift */; };
+		7BAEB56CB6FF9832DEA7D64B /* Chorale.json in Resources */ = {isa = PBXBuildFile; fileRef = A5D239FC59DDCDE2E9E12472 /* Chorale.json */; };
+		84A7FB8778419364E7C0DAF2 /* ExamPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41D445980066AAA6C193CBD /* ExamPad.swift */; };
+		8ADD2386A25A883BE7F09F44 /* Explore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0116002B154C5112B1D871 /* Explore.swift */; };
+		8AE205AD7C4B2DDB0C6FCBBA /* ExamSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9804E5203CD2CDD798357C0E /* ExamSession.swift */; };
+		8DD0847EDC3ADC7B122406B2 /* music.js in Resources */ = {isa = PBXBuildFile; fileRef = 25C2F9426C4A4135349E082A /* music.js */; };
+		90DD607C682388E9815473ED /* Conduct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 683AEE090B6CAA05BC15E0DE /* Conduct.swift */; };
+		924644C8C681E7C68FC684FB /* Studio.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFADC84E33A911AB022D113B /* Studio.swift */; };
+		93473F57AA27A42749949C9D /* Pipes.c in Sources */ = {isa = PBXBuildFile; fileRef = CDBC4506AD9E24FBCA7E930C /* Pipes.c */; };
+		9D7505CE28BBE0A8514B45B4 /* ExamBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162D55296BE2A7D8ACECE003 /* ExamBook.swift */; };
+		A51444A763B270E62A4AC7D8 /* ConductAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01CDC2CE2A0A9F1859D53D0 /* ConductAnalysis.swift */; };
+		A7F189FD47D6981AC05A3F59 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 039D2A67555B324D400B6F69 /* Foundation.framework */; };
+		AA38EBBB5BCAE6DC5124FD2A /* Chorale.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA70A4CCAF43242BBFD2E6C2 /* Chorale.swift */; };
+		AF393359572F143CE3C97916 /* Clefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BB9F1624F481F060033ACA /* Clefs.swift */; };
+		B59272ED9C1FC3E9390DC732 /* Practice.js in Resources */ = {isa = PBXBuildFile; fileRef = 9F551F4DC7CBA01DD87B795E /* Practice.js */; };
+		B5E0F54B20F01A0A6A6A86AC /* TrioArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002327D15AF0EA0B0D27C3F /* TrioArtwork.swift */; };
+		C25A65615651926B28207D08 /* VoicePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED8E5949710B1DEAABAE8044 /* VoicePicker.swift */; };
+		C36B8A1F89D5274B8C80F9AB /* Playback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5590EFC2ADF8C8313FA7DD /* Playback.swift */; };
+		C708E3D63E067759EAB6B0C2 /* Repertoire.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2540C7C859CB9AD2FAC34D4 /* Repertoire.swift */; };
+		D1CC6E5720B3AB06522C8F7B /* LongNoteRoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D3DDB18E347E1BB042EFD6 /* LongNoteRoom.swift */; };
+		D21B4CCA1CB3887BF00F00FE /* TrioPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB701302F7A69734F397CDFB /* TrioPlan.swift */; };
+		D5EB817471D58CD6C9BAAECC /* TrioStudy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90BFD515C3C8804EA9990494 /* TrioStudy.swift */; };
+		D6C74C45B8E60F0009D3A09D /* HearingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8D2188C6186D504E303A0C /* HearingTests.swift */; };
+		D829715B92DEB719BA3FBCD0 /* TrioRoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B99064D6CAEF6BE5060CEAE /* TrioRoom.swift */; };
+		DD5B196EF1D6C9E54B443869 /* ExamScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 437AB4099B33D0D94AEBBCF6 /* ExamScreen.swift */; };
+		F0448417F1CDAA10639CFEDE /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97162F2BB0F50CD5C73E4042 /* PracticeView.swift */; };
+		F2F27D7FF2C413251F41CC84 /* BachCourse.json in Resources */ = {isa = PBXBuildFile; fileRef = CC2653EADB112E1706C2F892 /* BachCourse.json */; };
+		F64828E18DEE049B6D395940 /* Questions.json in Resources */ = {isa = PBXBuildFile; fileRef = E93F8282D2562B22288F1A2C /* Questions.json */; };
+		F64EB894D51D2F2085B44F51 /* TrioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18263FF30C3EBBB05851A54 /* TrioTests.swift */; };
+		F8CB3B8C47655F01CDAAFF73 /* LiveEnsembleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60A0F64C7F7DCED6D31E0C5A /* LiveEnsembleTests.swift */; };
+		FB469C549C28F525952197B6 /* ListeningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3E1939F626460E90A80CED8 /* ListeningTests.swift */; };
+		FFCFF7EA6A20D195171ADA55 /* ChoraleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E236F66BC9429792FBEE358 /* ChoraleTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		954C483D31AB6E4F3B2AEDC1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 64AD859A008321FC0B0A49EF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F9864E5C22494E4DBD46AE78;
+			remoteInfo = HearEveryVoice;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		039D2A67555B324D400B6F69 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		048D141FE9F34AA1BDA0B866 /* StudioScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioScreen.swift; sourceTree = "<group>"; };
+		0B99064D6CAEF6BE5060CEAE /* TrioRoom.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrioRoom.swift; sourceTree = "<group>"; };
+		162D55296BE2A7D8ACECE003 /* ExamBook.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExamBook.swift; sourceTree = "<group>"; };
+		25C2F9426C4A4135349E082A /* music.js */ = {isa = PBXFileReference; includeInIndex = 1; path = music.js; sourceTree = "<group>"; };
+		26016BD56D8AF37264A6B465 /* BachRoom.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BachRoom.swift; sourceTree = "<group>"; };
+		29D3DDB18E347E1BB042EFD6 /* LongNoteRoom.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LongNoteRoom.swift; sourceTree = "<group>"; };
+		2A8D2188C6186D504E303A0C /* HearingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HearingTests.swift; sourceTree = "<group>"; };
+		2E3D5863AAFDCC1323F153CA /* App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		2FBF1826A8E71FB4A6AB0B65 /* TrioReview.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrioReview.swift; sourceTree = "<group>"; };
+		3FF6849D65065AC5016B3CD9 /* BachBoard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BachBoard.swift; sourceTree = "<group>"; };
+		437AB4099B33D0D94AEBBCF6 /* ExamScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExamScreen.swift; sourceTree = "<group>"; };
+		44A4C306586A355EDEA593F1 /* Exams.json */ = {isa = PBXFileReference; includeInIndex = 1; path = Exams.json; sourceTree = "<group>"; };
+		4C28593A6D38A42EBBAB61D0 /* HearEveryVoice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HearEveryVoice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4CD865085B9071FEC9B52D7A /* Ensemble.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Ensemble.swift; sourceTree = "<group>"; };
+		4E2A3542F7753AE09F6CA606 /* Pipes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Pipes.h; sourceTree = "<group>"; };
+		5276DB70233A76AF85E625BE /* ExamProfile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExamProfile.swift; sourceTree = "<group>"; };
+		5317183E70CD1F2C15AEDC1C /* StaffView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StaffView.swift; sourceTree = "<group>"; };
+		5A1F76CD818271394351F68E /* ExamTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExamTests.swift; sourceTree = "<group>"; };
+		5A32E321F5C45A6F0303E7D4 /* Library.json */ = {isa = PBXFileReference; includeInIndex = 1; path = Library.json; sourceTree = "<group>"; };
+		5DAB66CB52EF21ABB9F127D0 /* TrioScore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrioScore.swift; sourceTree = "<group>"; };
+		5FC273A90F8CDEE57E3E0DFA /* PracticeRecord.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PracticeRecord.swift; sourceTree = "<group>"; };
+		60A0F64C7F7DCED6D31E0C5A /* LiveEnsembleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveEnsembleTests.swift; sourceTree = "<group>"; };
+		62165BA4795932AA7C77387E /* pitch.js */ = {isa = PBXFileReference; includeInIndex = 1; path = pitch.js; sourceTree = "<group>"; };
+		683AEE090B6CAA05BC15E0DE /* Conduct.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Conduct.swift; sourceTree = "<group>"; };
+		6E236F66BC9429792FBEE358 /* ChoraleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChoraleTests.swift; sourceTree = "<group>"; };
+		6F79B8C7C0EA660C010BFA12 /* Sound.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
+		7359F7254690F6C135336708 /* BWV847.json */ = {isa = PBXFileReference; includeInIndex = 1; path = BWV847.json; sourceTree = "<group>"; };
+		77153249F964F5745F13150A /* BachRouting.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BachRouting.swift; sourceTree = "<group>"; };
+		7C5590EFC2ADF8C8313FA7DD /* Playback.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Playback.swift; sourceTree = "<group>"; };
+		7E8324F5B04EF0CFCC61A0B0 /* BachHome.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BachHome.swift; sourceTree = "<group>"; };
+		84BB9F1624F481F060033ACA /* Clefs.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Clefs.swift; sourceTree = "<group>"; };
+		86F6DBB1499EFAC066B335FF /* BachTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BachTests.swift; sourceTree = "<group>"; };
+		88A12424CB1423D9525CACFB /* BachSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BachSession.swift; sourceTree = "<group>"; };
+		8CFB123D11166E2692494C88 /* BachCourse.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BachCourse.swift; sourceTree = "<group>"; };
+		8E8632F055D69892FB14ECAF /* Design.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
+		90BFD515C3C8804EA9990494 /* TrioStudy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrioStudy.swift; sourceTree = "<group>"; };
+		97162F2BB0F50CD5C73E4042 /* PracticeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PracticeView.swift; sourceTree = "<group>"; };
+		9778F4C1441421A05515E43A /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9804E5203CD2CDD798357C0E /* ExamSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExamSession.swift; sourceTree = "<group>"; };
+		9F551F4DC7CBA01DD87B795E /* Practice.js */ = {isa = PBXFileReference; includeInIndex = 1; path = Practice.js; sourceTree = "<group>"; };
+		A239F6891F706B9DE4A432D1 /* StudioReview.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudioReview.swift; sourceTree = "<group>"; };
+		A5D239FC59DDCDE2E9E12472 /* Chorale.json */ = {isa = PBXFileReference; includeInIndex = 1; path = Chorale.json; sourceTree = "<group>"; };
+		A66549FE70A2553152401EE2 /* ListeningViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ListeningViews.swift; sourceTree = "<group>"; };
+		A854B1E89A0D58FCB32AC588 /* EnsembleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EnsembleTests.swift; sourceTree = "<group>"; };
+		B18263FF30C3EBBB05851A54 /* TrioTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrioTests.swift; sourceTree = "<group>"; };
+		B783C6F9BC6FE4E18F4BC6A7 /* ExamAnswers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExamAnswers.swift; sourceTree = "<group>"; };
+		B81096ACCAE1097A5A01CE20 /* BachCoach.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BachCoach.swift; sourceTree = "<group>"; };
+		C01CDC2CE2A0A9F1859D53D0 /* ConductAnalysis.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConductAnalysis.swift; sourceTree = "<group>"; };
+		CC2653EADB112E1706C2F892 /* BachCourse.json */ = {isa = PBXFileReference; includeInIndex = 1; path = BachCourse.json; sourceTree = "<group>"; };
+		CDBC4506AD9E24FBCA7E930C /* Pipes.c */ = {isa = PBXFileReference; includeInIndex = 1; path = Pipes.c; sourceTree = "<group>"; };
+		CFADC84E33A911AB022D113B /* Studio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Studio.swift; sourceTree = "<group>"; };
+		D3E1939F626460E90A80CED8 /* ListeningTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ListeningTests.swift; sourceTree = "<group>"; };
+		D41D445980066AAA6C193CBD /* ExamPad.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExamPad.swift; sourceTree = "<group>"; };
+		D6A4252E40B355FBD7DFC8E0 /* Rehearsal.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Rehearsal.swift; sourceTree = "<group>"; };
+		DB701302F7A69734F397CDFB /* TrioPlan.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrioPlan.swift; sourceTree = "<group>"; };
+		DE0116002B154C5112B1D871 /* Explore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Explore.swift; sourceTree = "<group>"; };
+		E2540C7C859CB9AD2FAC34D4 /* Repertoire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Repertoire.swift; sourceTree = "<group>"; };
+		E92ADC26904038143BE3BC23 /* LongNotes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LongNotes.swift; sourceTree = "<group>"; };
+		E93F8282D2562B22288F1A2C /* Questions.json */ = {isa = PBXFileReference; includeInIndex = 1; path = Questions.json; sourceTree = "<group>"; };
+		ED8E5949710B1DEAABAE8044 /* VoicePicker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoicePicker.swift; sourceTree = "<group>"; };
+		F002327D15AF0EA0B0D27C3F /* TrioArtwork.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrioArtwork.swift; sourceTree = "<group>"; };
+		F00FFC70D2D0B7C6DB47B492 /* BachFeedback.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BachFeedback.swift; sourceTree = "<group>"; };
+		F13CFB2F3C0DF8121C53A98F /* HearEveryVoiceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HearEveryVoiceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F5F59818DD1CA4594F479ED3 /* ListeningPlayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ListeningPlayer.swift; sourceTree = "<group>"; };
+		FA70A4CCAF43242BBFD2E6C2 /* Chorale.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Chorale.swift; sourceTree = "<group>"; };
+		FB028CEE1D749B24EDCE581E /* LessonScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LessonScreen.swift; sourceTree = "<group>"; };
+		FB7D4DB8DCA042D672C84782 /* Bravura-OFL.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "Bravura-OFL.txt"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1644FA60D21F1E9A41E44EB6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A7F189FD47D6981AC05A3F59 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1CBFF06CF99EAA4B623E3F59 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5823A25EC5F4924AFC6FC8BE /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A0459BA59136433B69B16F3 /* HearEveryVoice */ = {
+			isa = PBXGroup;
+			children = (
+				2E3D5863AAFDCC1323F153CA /* App.swift */,
+				FA70A4CCAF43242BBFD2E6C2 /* Chorale.swift */,
+				84BB9F1624F481F060033ACA /* Clefs.swift */,
+				8E8632F055D69892FB14ECAF /* Design.swift */,
+				7C5590EFC2ADF8C8313FA7DD /* Playback.swift */,
+				97162F2BB0F50CD5C73E4042 /* PracticeView.swift */,
+				D6A4252E40B355FBD7DFC8E0 /* Rehearsal.swift */,
+				6F79B8C7C0EA660C010BFA12 /* Sound.swift */,
+				5317183E70CD1F2C15AEDC1C /* StaffView.swift */,
+				ED8E5949710B1DEAABAE8044 /* VoicePicker.swift */,
+				9778F4C1441421A05515E43A /* Assets.xcassets */,
+				505ECFE4B5FBB606FDBB7BAE /* Resources */,
+				F5F59818DD1CA4594F479ED3 /* ListeningPlayer.swift */,
+				CDBC4506AD9E24FBCA7E930C /* Pipes.c */,
+				4E2A3542F7753AE09F6CA606 /* Pipes.h */,
+				E2540C7C859CB9AD2FAC34D4 /* Repertoire.swift */,
+				DE0116002B154C5112B1D871 /* Explore.swift */,
+				FB028CEE1D749B24EDCE581E /* LessonScreen.swift */,
+				A66549FE70A2553152401EE2 /* ListeningViews.swift */,
+				5FC273A90F8CDEE57E3E0DFA /* PracticeRecord.swift */,
+				683AEE090B6CAA05BC15E0DE /* Conduct.swift */,
+				4CD865085B9071FEC9B52D7A /* Ensemble.swift */,
+				CFADC84E33A911AB022D113B /* Studio.swift */,
+				A239F6891F706B9DE4A432D1 /* StudioReview.swift */,
+				048D141FE9F34AA1BDA0B866 /* StudioScreen.swift */,
+				3FF6849D65065AC5016B3CD9 /* BachBoard.swift */,
+				8CFB123D11166E2692494C88 /* BachCourse.swift */,
+				26016BD56D8AF37264A6B465 /* BachRoom.swift */,
+				B81096ACCAE1097A5A01CE20 /* BachCoach.swift */,
+				F00FFC70D2D0B7C6DB47B492 /* BachFeedback.swift */,
+				7E8324F5B04EF0CFCC61A0B0 /* BachHome.swift */,
+				77153249F964F5745F13150A /* BachRouting.swift */,
+				88A12424CB1423D9525CACFB /* BachSession.swift */,
+				C01CDC2CE2A0A9F1859D53D0 /* ConductAnalysis.swift */,
+				29D3DDB18E347E1BB042EFD6 /* LongNoteRoom.swift */,
+				E92ADC26904038143BE3BC23 /* LongNotes.swift */,
+				F002327D15AF0EA0B0D27C3F /* TrioArtwork.swift */,
+				DB701302F7A69734F397CDFB /* TrioPlan.swift */,
+				2FBF1826A8E71FB4A6AB0B65 /* TrioReview.swift */,
+				0B99064D6CAEF6BE5060CEAE /* TrioRoom.swift */,
+				5DAB66CB52EF21ABB9F127D0 /* TrioScore.swift */,
+				90BFD515C3C8804EA9990494 /* TrioStudy.swift */,
+				B783C6F9BC6FE4E18F4BC6A7 /* ExamAnswers.swift */,
+				162D55296BE2A7D8ACECE003 /* ExamBook.swift */,
+				D41D445980066AAA6C193CBD /* ExamPad.swift */,
+				5276DB70233A76AF85E625BE /* ExamProfile.swift */,
+				437AB4099B33D0D94AEBBCF6 /* ExamScreen.swift */,
+				9804E5203CD2CDD798357C0E /* ExamSession.swift */,
+			);
+			name = HearEveryVoice;
+			path = HearEveryVoice;
+			sourceTree = "<group>";
+		};
+		3275B06243ACCB0965442DEB /* HearEveryVoiceTests */ = {
+			isa = PBXGroup;
+			children = (
+				6E236F66BC9429792FBEE358 /* ChoraleTests.swift */,
+				D3E1939F626460E90A80CED8 /* ListeningTests.swift */,
+				A854B1E89A0D58FCB32AC588 /* EnsembleTests.swift */,
+				60A0F64C7F7DCED6D31E0C5A /* LiveEnsembleTests.swift */,
+				86F6DBB1499EFAC066B335FF /* BachTests.swift */,
+				2A8D2188C6186D504E303A0C /* HearingTests.swift */,
+				B18263FF30C3EBBB05851A54 /* TrioTests.swift */,
+				5A1F76CD818271394351F68E /* ExamTests.swift */,
+			);
+			name = HearEveryVoiceTests;
+			path = HearEveryVoiceTests;
+			sourceTree = "<group>";
+		};
+		505ECFE4B5FBB606FDBB7BAE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FB7D4DB8DCA042D672C84782 /* Bravura-OFL.txt */,
+				A5D239FC59DDCDE2E9E12472 /* Chorale.json */,
+				9F551F4DC7CBA01DD87B795E /* Practice.js */,
+				25C2F9426C4A4135349E082A /* music.js */,
+				62165BA4795932AA7C77387E /* pitch.js */,
+				5A32E321F5C45A6F0303E7D4 /* Library.json */,
+				E93F8282D2562B22288F1A2C /* Questions.json */,
+				7359F7254690F6C135336708 /* BWV847.json */,
+				CC2653EADB112E1706C2F892 /* BachCourse.json */,
+				44A4C306586A355EDEA593F1 /* Exams.json */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		78A8CA21BB8AE728832918D2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F1EA7B43C2D85DCE31A62B07 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		78B657599760E17FB3BD4151 = {
+			isa = PBXGroup;
+			children = (
+				82148DC037579347A056F8F6 /* Products */,
+				78A8CA21BB8AE728832918D2 /* Frameworks */,
+				1A0459BA59136433B69B16F3 /* HearEveryVoice */,
+				3275B06243ACCB0965442DEB /* HearEveryVoiceTests */,
+			);
+			sourceTree = "<group>";
+		};
+		82148DC037579347A056F8F6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4C28593A6D38A42EBBAB61D0 /* HearEveryVoice.app */,
+				F13CFB2F3C0DF8121C53A98F /* HearEveryVoiceTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F1EA7B43C2D85DCE31A62B07 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				039D2A67555B324D400B6F69 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8C267877DF8EA74F11204E68 /* HearEveryVoiceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7720E5BB8994F05028F4D92C /* Build configuration list for PBXNativeTarget "HearEveryVoiceTests" */;
+			buildPhases = (
+				9D59A349429DE2B5D81498C9 /* Sources */,
+				1CBFF06CF99EAA4B623E3F59 /* Frameworks */,
+				5937EBCF72DA7B3AF8AA08FD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A4338F94FC9CCC03C74E483C /* PBXTargetDependency */,
+			);
+			name = HearEveryVoiceTests;
+			productName = HearEveryVoiceTests;
+			productReference = F13CFB2F3C0DF8121C53A98F /* HearEveryVoiceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F9864E5C22494E4DBD46AE78 /* HearEveryVoice */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2680036E4EF2CF6200C32707 /* Build configuration list for PBXNativeTarget "HearEveryVoice" */;
+			buildPhases = (
+				13280E798EFE2A66AD636F59 /* Sources */,
+				1644FA60D21F1E9A41E44EB6 /* Frameworks */,
+				1363B556B0019B9A2491D7F0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HearEveryVoice;
+			productName = HearEveryVoice;
+			productReference = 4C28593A6D38A42EBBAB61D0 /* HearEveryVoice.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		64AD859A008321FC0B0A49EF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 4C8267E333C009A27A3FDF7E /* Build configuration list for PBXProject "HearEveryVoice" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 78B657599760E17FB3BD4151;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 82148DC037579347A056F8F6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F9864E5C22494E4DBD46AE78 /* HearEveryVoice */,
+				8C267877DF8EA74F11204E68 /* HearEveryVoiceTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1363B556B0019B9A2491D7F0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B9FCADCD6F9C98E22FD2929 /* Assets.xcassets in Resources */,
+				1711FC9AED3A225801AF90EE /* Bravura-OFL.txt in Resources */,
+				7BAEB56CB6FF9832DEA7D64B /* Chorale.json in Resources */,
+				B59272ED9C1FC3E9390DC732 /* Practice.js in Resources */,
+				8DD0847EDC3ADC7B122406B2 /* music.js in Resources */,
+				79891A3CE1A0260BB2E481BE /* pitch.js in Resources */,
+				00B6A3BF889995252C4A85D4 /* Library.json in Resources */,
+				F64828E18DEE049B6D395940 /* Questions.json in Resources */,
+				5050EE4E4E767FFC55216C6B /* BWV847.json in Resources */,
+				F2F27D7FF2C413251F41CC84 /* BachCourse.json in Resources */,
+				0EC23FD48EC25741E7D9CC85 /* Exams.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5937EBCF72DA7B3AF8AA08FD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		13280E798EFE2A66AD636F59 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E1EE3D35AE9890F99A4916F /* App.swift in Sources */,
+				AA38EBBB5BCAE6DC5124FD2A /* Chorale.swift in Sources */,
+				AF393359572F143CE3C97916 /* Clefs.swift in Sources */,
+				6A991B153EA8B182A6AD45E0 /* Design.swift in Sources */,
+				C36B8A1F89D5274B8C80F9AB /* Playback.swift in Sources */,
+				F0448417F1CDAA10639CFEDE /* PracticeView.swift in Sources */,
+				23C424676F6FD0AACEBF71C6 /* Rehearsal.swift in Sources */,
+				3B18F2ACA1FAA743047878AB /* Sound.swift in Sources */,
+				4F01A5ADBEB09F2C6D460BB8 /* StaffView.swift in Sources */,
+				C25A65615651926B28207D08 /* VoicePicker.swift in Sources */,
+				1B0B6C2337AB6F545C84630C /* ListeningPlayer.swift in Sources */,
+				93473F57AA27A42749949C9D /* Pipes.c in Sources */,
+				C708E3D63E067759EAB6B0C2 /* Repertoire.swift in Sources */,
+				8ADD2386A25A883BE7F09F44 /* Explore.swift in Sources */,
+				677F907C70D2B4B4193C6D7A /* LessonScreen.swift in Sources */,
+				2A044AC13C26920B6BD60F9B /* ListeningViews.swift in Sources */,
+				656B4D7104447E00C4469893 /* PracticeRecord.swift in Sources */,
+				90DD607C682388E9815473ED /* Conduct.swift in Sources */,
+				260D6A9A2293454FE75AEBE2 /* Ensemble.swift in Sources */,
+				924644C8C681E7C68FC684FB /* Studio.swift in Sources */,
+				4C1C0ECD6A98DABB4D975B71 /* StudioReview.swift in Sources */,
+				4E4319A21A688D52C305DE6B /* StudioScreen.swift in Sources */,
+				65E453667435A80C1C931DB5 /* BachBoard.swift in Sources */,
+				3397B5F16C73F528CCE1681B /* BachCourse.swift in Sources */,
+				604618DE76945CB8BC107C41 /* BachRoom.swift in Sources */,
+				0B364F886F135825DDD15C51 /* BachCoach.swift in Sources */,
+				65B410FDAA9BAACAEE66D8DB /* BachFeedback.swift in Sources */,
+				7252158644F426E681311C80 /* BachHome.swift in Sources */,
+				048485E6B64F7FFAC29EACBA /* BachRouting.swift in Sources */,
+				091D4F3266E5334B3730CA58 /* BachSession.swift in Sources */,
+				A51444A763B270E62A4AC7D8 /* ConductAnalysis.swift in Sources */,
+				D1CC6E5720B3AB06522C8F7B /* LongNoteRoom.swift in Sources */,
+				52042F5E94D8A986BE7CC401 /* LongNotes.swift in Sources */,
+				B5E0F54B20F01A0A6A6A86AC /* TrioArtwork.swift in Sources */,
+				D21B4CCA1CB3887BF00F00FE /* TrioPlan.swift in Sources */,
+				1C5D243BC95AB9EB50FB5FF7 /* TrioReview.swift in Sources */,
+				D829715B92DEB719BA3FBCD0 /* TrioRoom.swift in Sources */,
+				573173E9128525E4A431506B /* TrioScore.swift in Sources */,
+				D5EB817471D58CD6C9BAAECC /* TrioStudy.swift in Sources */,
+				32FDFD59E78C5622026E69A2 /* ExamAnswers.swift in Sources */,
+				9D7505CE28BBE0A8514B45B4 /* ExamBook.swift in Sources */,
+				84A7FB8778419364E7C0DAF2 /* ExamPad.swift in Sources */,
+				54EBB54F51AC8E50649DB9AA /* ExamProfile.swift in Sources */,
+				DD5B196EF1D6C9E54B443869 /* ExamScreen.swift in Sources */,
+				8AE205AD7C4B2DDB0C6FCBBA /* ExamSession.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9D59A349429DE2B5D81498C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FFCFF7EA6A20D195171ADA55 /* ChoraleTests.swift in Sources */,
+				FB469C549C28F525952197B6 /* ListeningTests.swift in Sources */,
+				7B13477A96091A49A2083520 /* EnsembleTests.swift in Sources */,
+				F8CB3B8C47655F01CDAAFF73 /* LiveEnsembleTests.swift in Sources */,
+				036C2DBB7BDE6BF81244F036 /* BachTests.swift in Sources */,
+				D6C74C45B8E60F0009D3A09D /* HearingTests.swift in Sources */,
+				F64EB894D51D2F2085B44F51 /* TrioTests.swift in Sources */,
+				5FAE549E7BA480A4E20A375E /* ExamTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A4338F94FC9CCC03C74E483C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = HearEveryVoice;
+			target = F9864E5C22494E4DBD46AE78 /* HearEveryVoice */;
+			targetProxy = 954C483D31AB6E4F3B2AEDC1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		64728BE97CFACFA3582C7C71 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Hear Every Voice";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Hear Every Voice checks the notes you sing on this iPhone. No recording is saved or sent.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 6.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.fliegenbart.heareveryvoice.prototype;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = HearEveryVoice/Pipes.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7B71885F55E8ACCB14505BAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7FC1489F80CA0DBA26806C11 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D3EFB2F4C03C51CA6B6DBF02 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Hear Every Voice";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Hear Every Voice checks the notes you sing on this iPhone. No recording is saved or sent.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 6.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.fliegenbart.heareveryvoice.prototype;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = HearEveryVoice/Pipes.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E9A8211BD2C112DFDC94E37B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 6.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.fliegenbart.heareveryvoice.prototype.tests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HearEveryVoice.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HearEveryVoice";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FABC11F0170DBB0D290BD5D7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 6.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.fliegenbart.heareveryvoice.prototype.tests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HearEveryVoice.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HearEveryVoice";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2680036E4EF2CF6200C32707 /* Build configuration list for PBXNativeTarget "HearEveryVoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				64728BE97CFACFA3582C7C71 /* Release */,
+				D3EFB2F4C03C51CA6B6DBF02 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4C8267E333C009A27A3FDF7E /* Build configuration list for PBXProject "HearEveryVoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7FC1489F80CA0DBA26806C11 /* Debug */,
+				7B71885F55E8ACCB14505BAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7720E5BB8994F05028F4D92C /* Build configuration list for PBXNativeTarget "HearEveryVoiceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9A8211BD2C112DFDC94E37B /* Release */,
+				FABC11F0170DBB0D290BD5D7 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 64AD859A008321FC0B0A49EF /* Project object */;
+}
