@@ -50,13 +50,16 @@ Neue Quelldateien und Ressourcen in Xcode auch dem passenden Target zuordnen. In
 
 ## Reproduzierbare Prüfungen
 
-Vom Repo-Stamm aus starten. Bei Bedarf den Simulatornamen an ein vorhandenes Gerät anpassen.
+Vom Repo-Stamm aus starten. Bei Bedarf den Simulatornamen an ein vorhandenes Gerät anpassen. Das Beispiel legt die Build-Dateien in einem neuen lokalen Verzeichnis ab.
 
 ```sh
+BUILD_DIR="$(mktemp -d /private/tmp/hear-verify.XXXXXXXX)" &&
 xcodebuild -project ios/HearEveryVoice.xcodeproj -scheme HearEveryVoice \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
-  -parallel-testing-enabled NO test
+  -derivedDataPath "$BUILD_DIR" -parallel-testing-enabled NO test
 ```
+
+**Wenn CodeSign „resource fork, Finder information, or similar detritus not allowed“ meldet**, prüfe den Speicherort von Derived Data. Synchronisationsdienste können erzeugte App- und Testpakete mit zusätzlichen Finder-Metadaten versehen. In Xcode unter **Settings → Locations → Derived Data** den lokalen Standardpfad wählen oder im Terminal den Befehl oben verwenden. Das Projekt selbst kann im bisherigen Ordner bleiben.
 
 Bei Build 11 bestanden 45 Tests. Der separate UI-Test `BachFlow/testExam` prüfte alle vier Proberunden, die Zwei-Finger-Geste, die erste gewertete Antwort und den Wiedereinstieg nach einem Neustart. Dafür einen Simulator ohne bisherige Hörtest-Daten verwenden. Die [Anleitung für UI-Tests](../ios/README.md#optionale-ui-prüfung) zeigt den temporären Aufbau mit Ruby und der Bibliothek `xcodeproj`. Für den gezielten Lauf die Option `-only-testing:TouchChecks/BachFlow/testExam` ergänzen.
 
